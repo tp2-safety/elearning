@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Latihan</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="wide">
+  <section class="card" id="pinCard" style="max-width:420px;margin:24px auto">
+    <h2 id="pinTitle"></h2>
+    <form id="pinForm">
+      <label for="pin" id="pinLabel"></label>
+      <input type="password" id="pin" inputmode="numeric" autocomplete="off">
+      <div style="height:10px"></div>
+      <button class="btn block" id="pinBtn" type="submit"></button>
+    </form>
+    <div id="pinErr"></div>
+  </section>
+
+  <div id="dash" class="hidden">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <div style="flex:1;min-width:200px">
+        <h1 id="dTitle"></h1>
+        <div class="muted" id="dSub"></div>
+      </div>
+      <button class="btn light" id="refreshBtn"></button>
+      <button class="btn light" id="logoutBtn"></button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <section class="card">
+      <h2 id="matrixTitle"></h2>
+      <div class="tbl-wrap" id="matrix"></div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <h2 id="listTitle" style="flex:1;margin:0"></h2>
+        <button class="btn light" id="csvBtn"></button>
+      </div>
+      <div class="filters">
+        <select id="fSection"></select>
+        <select id="fModule"></select>
+        <select id="fStatus"></select>
+      </div>
+      <div class="tbl-wrap" id="list"></div>
+    </section>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+renderHeader(t('dashTitle'), 'index.html');
+$('#pinTitle').textContent = t('dashTitle');
+$('#pinLabel').textContent = t('pin');
+$('#pinBtn').textContent = t('open');
+$('#dTitle').textContent = t('dashTitle');
+$('#refreshBtn').textContent = t('refresh');
+$('#logoutBtn').textContent = t('logout');
+$('#matrixTitle').textContent = t('bySection');
+$('#listTitle').textContent = t('list');
+$('#csvBtn').textContent = t('export');
+
+const STATUS_LABEL = {
+  'Done':        { bm: 'Selesai',      en: 'Done',        cls: 'good' },
+  'Due soon':    { bm: 'Hampir tamat', en: 'Due soon',    cls: 'warn' },
+  'Overdue':     { bm: 'Lewat',        en: 'Overdue',     cls: 'bad'  },
+  'Not passed':  { bm: 'Belum lulus',  en: 'Not passed',  cls: 'bad'  },
+  'Not started': { bm: 'Belum mula',   en: 'Not started', cls: 'none' }
+};
+const isComplete = s => s === 'Done' || s === 'Due soon';
+function statusChip(s) {
+  const x = STATUS_LABEL[s] || { bm: s, en: s, cls: 'none' };
+  return `<span class="chip ${x.cls}">${esc(pick(x.bm, x.en))}</span>`;
+}
+
+let data = null;
+
+function getPin() { try { return sessionStorage.getItem('pin'); } catch (e) { return null; } }
+function setPin(p) { try { p ? sessionStorage.setItem('pin', p) : sessionStorage.removeItem('pin'); } catch (e) {} }
+
+async function load(pin) {
+  $('#pinErr').innerHTML = '<div class="spinner"></div>';
+  try {
+    data = await apiGet('getDashboard', { pin });
+    setPin(pin);
+    $('#pinCard').classList.add('hidden');
+    $('#dash').classList.remove('hidden');
+    $('#pinErr').innerHTML = '';
+    render();
+  } catch (err) {
+    setPin(null);
+    $('#pinCard').classList.remove('hidden');
+    $('#dash').classList.add('hidden');
+    const msg = /PIN/i.test(err.message) ? t('wrongPin') : `${t('error')}: ${err.message}`;
+    $('#pinErr').innerHTML = `<div class="msg err">${esc(msg)}</div>`;
+  }
+}
+
+function modTitle(id) {
+  const m = data.modules.find(x => x.id === id);
+  return m ? pick(m.titleBM, m.titleEN) : id;
+}
+
+function render() {
+  const rows = data.status;
+  $('#dSub').textContent = `${t('section')}: ${data.scope} · ${t('updated')} ${fmtDate(data.generated)} ${new Date(data.generated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+
+  // headline numbers
+  const workers = new Set(rows.map(r => r.staffId)).size;
+  const done = rows.filter(r => isComplete(r.status)).length;
+  const pct = rows.length ? Math.round(done / rows.length * 100) : 0;
+  const overdue = rows.filter(r => r.status === 'Overdue').length;
+  const notStarted = rows.filter(r => r.status === 'Not started' || r.status === 'Not passed').length;
+  $('#stats').innerHTML = [
+    [workers, t('workers')], [pct + '%', t('completion')], [overdue, t('overdue')], [notStarted, t('notStarted')]
+  ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+
+  // section x module matrix
+  const sections = [...new Set(rows.map(r => String(r.section)))].sort();
+  const mods = data.modules.map(m => m.id).filter(id => rows.some(r => r.moduleId === id));
+  const cell = (sec, mid) => {
+    const rs = rows.filter(r => String(r.section) === sec && r.moduleId === mid);
+    if (!rs.length) return '<td class="muted">-</td>';
+    const d = rs.filter(r => isComplete(r.status)).length;
+    const p = Math.round(d / rs.length * 100);
+    const color = p === 100 ? 'var(--good)' : p >= 50 ? 'var(--warn)' : 'var(--bad)';
+    return `<td><div class="bar"><div class="track"><div class="fill" style="width:${p}%;background:${color}"></div></div><span>${d}/${rs.length}</span></div></td>`;
+  };
+  $('#matrix').innerHTML = sections.length ? `<table class="tbl">
+      <thead><tr><th>${t('section')}</th>${mods.map(id => `<th>${esc(modTitle(id))}</th>`).join('')}</tr></thead>
+      <tbody>${sections.map(s => `<tr><td><b>${esc(s)}</b></td>${mods.map(id => cell(s, id)).join('')}</tr>`).join('')}</tbody>
+    </table>` : `<p class="muted">${t('noRows')}</p>`;
+
+  // filters (keep current choices)
+  const keep = { s: $('#fSection').value, m: $('#fModule').value, st: $('#fStatus').value || 'todo' };
+  $('#fSection').innerHTML = `<option value="">${t('section')}: ${t('all')}</option>` +
+    sections.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  $('#fModule').innerHTML = `<option value="">${t('module')}: ${t('all')}</option>` +
+    mods.map(id => `<option value="${esc(id)}">${esc(modTitle(id))}</option>`).join('');
+  $('#fStatus').innerHTML =
+    `<option value="todo">${t('status')}: ${pick('Perlu tindakan', 'Needs action')}</option>
+     <option value="">${t('status')}: ${t('all')}</option>` +
+    Object.keys(STATUS_LABEL).map(s => `<option value="${s}">${esc(pick(STATUS_LABEL[s].bm, STATUS_LABEL[s].en))}</option>`).join('');
+  $('#fSection').value = keep.s; $('#fModule').value = keep.m; $('#fStatus').value = keep.st;
+  renderList();
+}
+
+function filtered() {
+  const s = $('#fSection').value, m = $('#fModule').value, st = $('#fStatus').value;
+  const order = { 'Overdue': 0, 'Not passed': 1, 'Not started': 2, 'Due soon': 3, 'Done': 4 };
+  return data.status.filter(r =>
+      (!s || String(r.section) === s) &&
+      (!m || r.moduleId === m) &&
+      (st === '' || (st === 'todo' ? !isComplete(r.status) || r.status === 'Due soon' : r.status === st)))
+    .sort((a, b) => (order[a.status] - order[b.status]) || String(a.section).localeCompare(String(b.section)) || String(a.name).localeCompare(String(b.name)));
+}
+
+function renderList() {
+  const rows = filtered();
+  $('#list').innerHTML = rows.length ? `<table class="tbl">
+      <thead><tr><th>${t('name')}</th><th>${t('staffId')}</th><th>${t('section')}</th><th>${t('module')}</th><th>${t('status')}</th><th>${t('lastPass')}</th><th>${t('due')}</th></tr></thead>
+      <tbody>${rows.map(r => `<tr>
+        <td>${esc(r.name)}</td><td>${esc(r.staffId)}</td><td>${esc(r.section)}</td>
+        <td>${esc(modTitle(r.moduleId))}</td><td>${statusChip(r.status)}</td>
+        <td>${fmtDate(r.lastPass)}</td><td>${fmtDate(r.due)}</td></tr>`).join('')}</tbody>
+    </table>` : `<p class="muted">${t('noRows')}</p>`;
+}
+
+function exportCsv() {
+  const rows = filtered();
+  const head = ['StaffID', 'Name', 'Section', 'ModuleID', 'Module', 'Status', 'LastPass', 'Due'];
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const lines = [head.join(',')].concat(rows.map(r =>
+    [r.staffId, r.name, r.section, r.moduleId, modTitle(r.moduleId), r.status, fmtDate(r.lastPass), fmtDate(r.due)].map(q).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `elearning-status-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+}
+
+$('#pinForm').onsubmit = e => { e.preventDefault(); const p = $('#pin').value.trim(); if (p) load(p); };
+$('#refreshBtn').onclick = () => load(getPin());
+$('#logoutBtn').onclick = () => { setPin(null); location.reload(); };
+$('#csvBtn').onclick = exportCsv;
+['#fSection', '#fModule', '#fStatus'].forEach(s => $(s).onchange = renderList);
+
+if (getPin()) load(getPin());
+</script>
+</body>
+</html>

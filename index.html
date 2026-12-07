@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Learning Keselamatan</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+
+  <div id="queueMsg"></div>
+
+  <!-- Step 1: who are you -->
+  <section class="card" id="idCard">
+    <form id="idForm">
+      <label for="staffId" id="idLabel"></label>
+      <input type="text" id="staffId" autocomplete="off" inputmode="text" autocapitalize="characters">
+      <div style="height:10px"></div>
+      <button class="btn block" id="checkBtn" type="submit"></button>
+    </form>
+    <div id="confirmBox" class="hidden">
+      <p class="muted" id="confirmQ"></p>
+      <div class="who" style="margin-bottom:12px">
+        <div class="avatar" id="cAvatar"></div>
+        <div class="info"><div class="name" id="cName"></div><div class="muted" id="cMeta"></div></div>
+      </div>
+      <div class="row">
+        <button class="btn light" id="noBtn" type="button"></button>
+        <button class="btn good" id="yesBtn" type="button"></button>
+      </div>
+    </div>
+    <div id="idErr"></div>
+  </section>
+
+  <section class="card hidden" id="whoCard">
+    <div class="who">
+      <div class="avatar" id="wAvatar"></div>
+      <div class="info"><div class="name" id="wName"></div><div class="muted" id="wMeta"></div></div>
+      <button class="link" id="changeBtn" type="button"></button>
+    </div>
+  </section>
+
+  <!-- Step 2: modules -->
+  <h2 id="modTitle"></h2>
+  <div id="modules"><div class="spinner"></div></div>
+</main>
+
+<script src="app.js"></script>
+<script>
+renderHeader(t('appTitle'));
+$('#title').textContent = t('appTitle');
+$('#subtitle').textContent = t('appSub');
+$('#idLabel').textContent = t('yourId');
+$('#staffId').placeholder = t('idPlaceholder');
+$('#checkBtn').textContent = t('check');
+$('#confirmQ').textContent = t('isThisYou');
+$('#yesBtn').textContent = t('yesMe');
+$('#noBtn').textContent = t('notMe');
+$('#changeBtn').textContent = t('change');
+$('#modTitle').textContent = t('modules');
+
+let pending = null;   // worker found but not yet confirmed
+let allModules = [];
+
+function initials(n) { return String(n || '?').trim().split(/\s+/).slice(0, 2).map(s => s[0]).join('').toUpperCase(); }
+
+function showWorker() {
+  const w = getWorker();
+  $('#idCard').classList.toggle('hidden', !!w);
+  $('#whoCard').classList.toggle('hidden', !w);
+  if (w) {
+    $('#wAvatar').textContent = initials(w.name);
+    $('#wName').textContent = t('hello') + ', ' + w.name;
+    $('#wMeta').textContent = w.staffId + ' · ' + w.section;
+  }
+  renderModules();
+}
+
+$('#idForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const id = $('#staffId').value.trim();
+  if (!id) return;
+  $('#idErr').innerHTML = '';
+  $('#checkBtn').disabled = true;
+  $('#checkBtn').textContent = t('checking');
+  try {
+    const r = await apiGet('checkWorker', { staffId: id });
+    pending = { staffId: r.staffId, name: r.name, section: r.section };
+    $('#cAvatar').textContent = initials(r.name);
+    $('#cName').textContent = r.name;
+    $('#cMeta').textContent = r.staffId + ' · ' + r.section;
+    $('#idForm').classList.add('hidden');
+    $('#confirmBox').classList.remove('hidden');
+  } catch (err) {
+    $('#idErr').innerHTML = `<div class="msg err">${esc(err.message)}</div>`;
+  } finally {
+    $('#checkBtn').disabled = false;
+    $('#checkBtn').textContent = t('check');
+  }
+};
+$('#yesBtn').onclick = () => { store('worker', pending); store('history', {}); showWorker(); };
+$('#noBtn').onclick = () => {
+  pending = null;
+  $('#confirmBox').classList.add('hidden');
+  $('#idForm').classList.remove('hidden');
+  $('#staffId').value = '';
+  $('#staffId').focus();
+};
+$('#changeBtn').onclick = () => {
+  store('worker', null);
+  store('history', null);
+  $('#confirmBox').classList.add('hidden');
+  $('#idForm').classList.remove('hidden');
+  $('#staffId').value = '';
+  showWorker();
+};
+
+function renderModules() {
+  const box = $('#modules');
+  if (!allModules.length) return;
+  const w = getWorker();
+  const hist = store('history') || {};
+  const list = allModules.filter(m => {
+    if (!w) return true;
+    const targets = String(m.targets || 'ALL').split(',').map(s => s.trim().toUpperCase());
+    return targets.includes('ALL') || targets.includes(String(w.section).toUpperCase());
+  });
+  if (!list.length) { box.innerHTML = `<p class="muted">${t('noModules')}</p>`; return; }
+  box.innerHTML = list.map(m => {
+    const h = hist[m.id];
+    const chip = !h ? `<span class="chip none">${t('notTaken')}</span>`
+      : h.result === 'Pass' ? `<span class="chip good">${t('passed')} ${fmtDate(h.date)}</span>`
+      : `<span class="chip bad">${t('failedLast')}</span>`;
+    return `<a class="module" href="module.html?id=${encodeURIComponent(m.id)}" data-id="${esc(m.id)}">
+        <div class="icon">${esc(m.id.slice(0, 3))}</div>
+        <div class="body">
+          <div class="mt">${esc(pick(m.titleBM, m.titleEN))}</div>
+          <div class="meta">${m.questions} ${t('questions')} · ${t('passMark')} ${m.passMark}%</div>
+          <div style="margin-top:6px">${chip}</div>
+        </div>
+        <span aria-hidden="true" style="color:var(--muted);font-size:20px">&#8250;</span>
+      </a>`;
+  }).join('');
+  box.querySelectorAll('a.module').forEach(a => a.onclick = (e) => {
+    if (!getWorker()) {
+      e.preventDefault();
+      $('#idErr').innerHTML = `<div class="msg warn">${t('needId')}</div>`;
+      $('#staffId').focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+}
+
+async function loadModules() {
+  try {
+    const r = await apiGet('getModules');
+    allModules = r.modules;
+    renderModules();
+  } catch (err) {
+    $('#modules').innerHTML = `<div class="msg err">${t('error')}: ${esc(err.message)}</div>
+      <button class="btn light" onclick="location.reload()">${t('tryAgain')}</button>`;
+  }
+}
+
+async function sendQueue() {
+  const r = await flushQueue();
+  if (r.sent) $('#queueMsg').innerHTML = `<div class="msg ok">${t('queueSent')}</div>`;
+  if (r.left) $('#queueMsg').innerHTML += `<div class="msg warn">${r.left} ${t('queueWaiting')}</div>`;
+  if (r.sent) renderModules();
+}
+
+showWorker();
+loadModules();
+sendQueue();
+window.addEventListener('online', sendQueue);
+</script>
+</body>
+</html>

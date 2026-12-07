@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div id="app"><div class="spinner"></div></div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const moduleId = params.get('id');
+const worker = getWorker();
+if (!worker || !moduleId) location.replace('index.html');
+
+renderHeader(t('appTitle'), 'index.html');
+
+let mod = null;
+let pages = [];         // study material pages
+let seen = [];          // true when a page counts as studied
+let pageIdx = 0;
+let questions = [];
+let qIdx = 0;
+let answers = {};
+let quizStart = null;
+const app = $('#app');
+
+/* ---------- material helpers ---------- */
+function ytId(url) {
+  const m = String(url).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+function driveId(url) {
+  const m = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]{20,})/);
+  return m ? m[1] : null;
+}
+function pageType(url) {
+  if (ytId(url)) return 'video';
+  if (/\.pdf(\?|$)/i.test(url)) return 'pdf';
+  if (/\.(jpe?g|png|gif|webp)(\?|$)/i.test(url)) return 'image';
+  if (driveId(url)) return (mod.type === 'pdf') ? 'pdf' : 'image';
+  return mod.type === 'pdf' ? 'pdf' : (mod.type === 'video' ? 'link' : 'image');
+}
+function imageSrc(url) {
+  const d = driveId(url);
+  return d ? `https://drive.google.com/thumbnail?id=${d}&sz=w1600` : url;
+}
+
+let ytReady = null;
+function loadYT() {
+  if (ytReady) return ytReady;
+  ytReady = new Promise(resolve => {
+    if (window.YT && YT.Player) return resolve(true);
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => resolve(false);
+    window.onYouTubeIframeAPIReady = () => resolve(true);
+    document.head.appendChild(s);
+    setTimeout(() => resolve(!!(window.YT && YT.Player)), 10000);
+  });
+  return ytReady;
+}
+
+/* ---------- start ---------- */
+async function init() {
+  try {
+    const r = await apiGet('getModules');
+    mod = r.modules.find(m => m.id === moduleId);
+    if (!mod) throw new Error('Module not found: ' + moduleId);
+    document.title = pick(mod.titleBM, mod.titleEN);
+    pages = mod.links.map(u => ({ url: u, type: pageType(u) }));
+    seen = pages.map(p => p.type === 'image');
+    showStudy(0);
+  } catch (err) {
+    showError(err);
+  }
+}
+
+function showError(err) {
+  app.innerHTML = `<div class="msg err">${t('error')}: ${esc(err.message)}</div>
+    <button class="btn light" onclick="location.reload()">${t('tryAgain')}</button>`;
+}
+
+function headerBlock(stepLabel, pct) {
+  return `<div class="step">${stepLabel}</div>
+    <h1>${esc(pick(mod.titleBM, mod.titleEN))}</h1>
+    <div class="progress"><div style="width:${pct}%"></div></div>`;
+}
+
+/* ---------- study stage ---------- */
+function showStudy(i) {
+  pageIdx = i;
+  window.scrollTo(0, 0);
+  if (!pages.length) {
+    app.innerHTML = headerBlock(t('study'), 0) +
+      `<div class="card"><p>${t('noMaterial')}</p></div>
+       <button class="btn block" id="go">${t('startQuiz')}</button>`;
+    $('#go').onclick = startQuiz;
+    return;
+  }
+  const p = pages[i];
+  const last = i === pages.length - 1;
+  let view = '';
+  if (p.type === 'image') {
+    view = `<div class="viewer"><img src="${esc(imageSrc(p.url))}" alt="${t('page')} ${i + 1}"></div>`;
+  } else if (p.type === 'video') {
+    view = `<div class="viewer"><div class="video"><div id="yt"></div></div></div>
+            <p class="muted" id="hint">${seen[i] ? '' : t('watchToEnd')}</p>`;
+  } else {
+    const label = p.type === 'pdf' ? t('openPdf') : t('openLink');
+    view = `<div class="viewer doc">
+              <div style="font-size:40px">&#128196;</div>
+              <a class="btn" id="openDoc" href="${esc(p.url)}" target="_blank" rel="noopener">${label}</a>
+              <p class="muted center" id="hint">${seen[i] ? '' : t('readPdf')}</p>
+            </div>`;
+  }
+  app.innerHTML = headerBlock(`${t('study')} · ${t('page')} ${i + 1}/${pages.length}`, Math.round((i + 1) / pages.length * 50)) +
+    view +
+    `<div class="nav">
+       <button class="btn light" id="prev" ${i === 0 ? 'disabled' : ''}>${t('prev')}</button>
+       <button class="btn" id="next">${last ? t('startQuiz') : t('next')}</button>
+     </div>`;
+
+  const nextBtn = $('#next');
+  const refresh = () => { nextBtn.disabled = !seen[i]; const h = $('#hint'); if (h && seen[i]) h.textContent = ''; };
+  refresh();
+  $('#prev').onclick = () => showStudy(i - 1);
+  nextBtn.onclick = () => last ? startQuiz() : showStudy(i + 1);
+
+  if (p.type === 'video') {
+    loadYT().then(ok => {
+      if (!ok) { seen[i] = true; refresh(); return; }  // player could not load: do not block the worker
+      new YT.Player('yt', {
+        videoId: ytId(p.url),
+        playerVars: { rel: 0, playsinline: 1, modestbranding: 1 },
+        events: { onStateChange: e => { if (e.data === 0) { seen[i] = true; refresh(); } } }
+      });
+    });
+  } else if (p.type !== 'image') {
+    $('#openDoc').onclick = () => { setTimeout(() => { seen[i] = true; refresh(); }, 1500); };
+  }
+}
+
+/* ---------- quiz stage ---------- */
+async function startQuiz() {
+  app.innerHTML = '<div class="spinner"></div>';
+  try {
+    const r = await apiGet('getQuestions', { moduleId });
+    questions = r.questions.map(q => Object.assign(q, { options: q.type === 'TF' ? q.options : shuffle(q.options.slice()) }));
+    answers = {};
+    qIdx = 0;
+    quizStart = new Date().toISOString();
+    showQuestion(0);
+  } catch (err) {
+    showError(err);
+  }
+}
+
+function showQuestion(i) {
+  qIdx = i;
+  window.scrollTo(0, 0);
+  const q = questions[i];
+  const last = i === questions.length - 1;
+  app.innerHTML = headerBlock(`${t('quiz')} · ${t('question')} ${i + 1}/${questions.length}`, 50 + Math.round((i + 1) / questions.length * 50)) +
+    `<div class="qtext">${esc(pick(q.textBM, q.textEN))}</div>` +
+    (q.image ? `<img class="qimg" src="${esc(imageSrc(q.image))}" alt="">` : '') +
+    q.options.map((o, n) =>
+      `<button class="opt ${answers[q.id] === o.key ? 'sel' : ''}" data-k="${o.key}">
+         <span class="k">${String.fromCharCode(65 + n)}</span><span>${esc(o.text)}</span>
+       </button>`).join('') +
+    `<div class="nav">
+       <button class="btn light" id="prev" ${i === 0 ? 'disabled' : ''}>${t('prev')}</button>
+       <button class="btn ${last ? 'good' : ''}" id="next" ${answers[q.id] ? '' : 'disabled'}>${last ? t('submit') : t('next')}</button>
+     </div>
+     <div id="err"></div>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    answers[q.id] = b.dataset.k;
+    app.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b));
+    $('#next').disabled = false;
+  });
+  $('#prev').onclick = () => showQuestion(i - 1);
+  $('#next').onclick = () => last ? submit() : showQuestion(i + 1);
+}
+
+async function submit() {
+  const btn = $('#next');
+  btn.disabled = true;
+  btn.textContent = t('sending');
+  const body = {
+    action: 'submitAttempt',
+    clientAttemptId: uid(),
+    staffId: worker.staffId,
+    moduleId: moduleId,
+    answers: answers,
+    startTime: quizStart,
+    endTime: new Date().toISOString(),
+    deviceInfo: navigator.userAgent
+  };
+  try {
+    const res = await apiPost(body);
+    saveHistory(moduleId, res);
+    showResult(res);
+  } catch (err) {
+    if (err instanceof ApiError) {
+      $('#err').innerHTML = `<div class="msg err">${esc(err.message)}</div>`;
+      btn.disabled = false;
+      btn.textContent = t('submit');
+    } else {
+      queueAttempt(body);  // no connection: keep it on the phone
+      app.innerHTML = headerBlock(t('quiz'), 100) +
+        `<div class="msg warn">${t('offlineSaved')}</div>
+         <a class="btn block" href="index.html">${t('home')}</a>`;
+    }
+  }
+}
+
+/* ---------- result ---------- */
+function optText(q, key) {
+  const o = q.options.find(x => x.key === key);
+  return o ? o.text : key;
+}
+
+function showResult(res) {
+  window.scrollTo(0, 0);
+  const pass = res.result === 'Pass';
+  const wrong = (res.review || []).filter(r => !r.correct);
+  const wrongHtml = wrong.map(r => {
+    const q = questions.find(x => x.id === r.id) || { options: [] };
+    return `<div class="wrong">
+        <div class="q">${esc(pick(q.textBM, q.textEN))}</div>
+        <div class="a x">&#10007; ${t('yourAnswer')}: ${esc(optText(q, r.answer))}</div>
+        <div class="a v">&#10003; ${t('correctAnswer')}: ${esc(optText(q, r.correctKey))}</div>
+        ${r.explanation ? `<div class="why">${esc(r.explanation)}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  app.innerHTML =
+    `<div class="card center">
+       <div class="muted">${t('score')}</div>
+       <div class="score ${pass ? 'good' : 'bad'}">${res.score}%</div>
+       <span class="verdict ${pass ? 'good' : 'bad'}">${pass ? t('resultPass') : t('resultFail')}</span>
+       <p>${pass ? t('passMsg') : t('failMsg', { p: mod.passMark })}</p>
+     </div>` +
+    (pass ? `<div class="cert">
+       <div class="ct">${t('cert')}</div>
+       <div class="cm">${esc(pick(mod.titleBM, mod.titleEN))}</div>
+       <table>
+         <tr><td>${t('name')}</td><td>${esc(worker.name)}</td></tr>
+         <tr><td>${t('staffId')}</td><td>${esc(worker.staffId)}</td></tr>
+         <tr><td>${t('section')}</td><td>${esc(worker.section)}</td></tr>
+         <tr><td>${t('date')}</td><td>${fmtDate(res.date)}</td></tr>
+         <tr><td>${t('score')}</td><td>${res.score}% (${t('attempt')} ${res.attemptNo})</td></tr>
+       </table>
+       <p class="muted" style="margin:10px 0 0">${t('certNote')}</p>
+     </div><div style="height:14px"></div>` : '') +
+    (wrong.length ? `<div class="card"><h2>${t('review')}</h2>${wrongHtml}</div>` : '') +
+    (pass
+      ? `<a class="btn block" href="index.html">${t('home')}</a>`
+      : `<button class="btn block" id="retry">${t('retry')}</button>
+         <div style="height:10px"></div>
+         <a class="btn light block" href="index.html">${t('home')}</a>`);
+  if (!pass) $('#retry').onclick = () => { seen = pages.map(p => p.type === 'image'); showStudy(0); };
+}
+
+init();
+</script>
+</body>
+</html>
