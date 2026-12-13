@@ -1,473 +1,540 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+/* Safety E-Learning v3.1 - shared code (worker app and supervisor dashboard) */
 
-:root {
-  --navy: #0f2238;
-  --navy-2: #173352;
-  --green: #1d8a4c;
-  --green-2: #23a45b;
-  --green-bg: #e5f4eb;
-  --amber: #f2b230;
-  --amber-bg: #fdf3dc;
-  --red: #d2413f;
-  --red-bg: #fbe8e7;
-  --ink: #14202e;
-  --muted: #5d6b7c;
-  --line: #e1e6ed;
-  --bg: #f2f5f8;
-  --card: #ffffff;
-  --radius: 14px;
-  --good: var(--green);
-  --warn: var(--amber);
-  --bad: var(--red);
-  --shadow: 0 1px 2px rgba(15, 34, 56, .06), 0 4px 14px rgba(15, 34, 56, .06);
-  --head: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbxWoSbLkKvljy9TO_yDyM-1Wa8uXq4y-COcu2OwG1INc341J7mAG9HtPUz7cbOval2V/exec',
+  APP_NAME: 'Safety E-Learning',
+  SITE_NAME: 'TP2',
+  COMPANY: 'Faber-Castell',
+  LOGO: 'media/logo-white.png',      // for dark backgrounds (header, login, certificate band)
+  LOGO_DARK: 'media/logo-green.png', // for white backgrounds (intro, certificate card)
+  VERSION: '3.1'
+};
+
+/* ---------- Language ---------- */
+const I18N = {
+  bm: {
+    appTitle: 'E-Learning Keselamatan',
+    appSub: 'Belajar, jawab kuiz, keputusan direkod',
+    tagline: 'Latihan keselamatan dalam genggaman anda',
+    staffId: 'No. Pekerja',
+    idPlaceholder: 'Contoh: 100234',
+    login: 'Log masuk',
+    loggingIn: 'Menyemak...',
+    logout: 'Keluar',
+    welcome: 'Selamat datang',
+    modulesDone: 'modul selesai',
+    allDone: 'Tahniah! Semua modul anda telah selesai.',
+    keepGoing: 'Teruskan! {n} modul lagi.',
+    toDo: 'Perlu diselesaikan',
+    completed: 'Selesai',
+    nothingToDo: 'Tiada modul tertunggak. Syabas!',
+    noModules: 'Tiada modul untuk seksyen anda buat masa ini.',
+    home: 'Utama',
+    records: 'Rekod Saya',
+    recordsTitle: 'Rekod latihan saya',
+    recordsEmpty: 'Belum ada rekod. Mulakan modul pertama anda.',
+    attempts: 'cubaan',
+    passedCount: 'lulus',
+    min: 'min',
+    questions: 'soalan',
+    passMark: 'Lulus',
+    passed: 'Lulus',
+    notTaken: 'Belum diambil',
+    failedLast: 'Belum lulus',
+    dueSoonChip: 'Ulang sebelum',
+    overdueChip: 'Perlu ulang',
+    newChip: 'Baru',
+    catBasic: 'Asas Keselamatan',
+    catSection: 'SWI Seksyen',
+    start: 'Mula',
+    continueBtn: 'Teruskan',
+    redo: 'Ulang',
+    back: 'Kembali',
+    stepStudy: 'Belajar',
+    stepQuiz: 'Kuiz',
+    stepResult: 'Keputusan',
+    page: 'Bahagian',
+    prev: 'Sebelum',
+    next: 'Seterusnya',
+    startQuiz: 'Mula kuiz',
+    watchToEnd: 'Tonton video hingga habis untuk teruskan.',
+    watched: 'Video selesai ditonton.',
+    noSkip: 'Video tidak boleh dilangkau ke hadapan.',
+    openPdf: 'Buka PDF',
+    readPdf: 'Buka dan baca dokumen untuk teruskan.',
+    openLink: 'Buka bahan',
+    noMaterial: 'Tiada bahan untuk modul ini. Anda boleh terus ke kuiz.',
+    question: 'Soalan',
+    of: 'daripada',
+    submit: 'Hantar jawapan',
+    sending: 'Menghantar...',
+    score: 'Markah',
+    correctOf: '{c} betul daripada {n}',
+    resultPass: 'LULUS',
+    resultFail: 'BELUM LULUS',
+    passMsg: 'Tahniah! Keputusan anda telah direkod.',
+    failMsg: 'Markah lulus ialah {p}%. Ulang kaji bahan dan cuba lagi.',
+    review: 'Semakan jawapan salah',
+    yourAnswer: 'Jawapan anda',
+    correctAnswer: 'Jawapan betul',
+    retry: 'Ulang kaji dan cuba lagi',
+    toHome: 'Ke halaman utama',
+    cert: 'Sijil Tamat Latihan',
+    certIntro: 'Dengan ini disahkan bahawa',
+    certBody: 'telah berjaya menamatkan modul',
+    certNote: 'Tangkap skrin ini sebagai bukti.',
+    name: 'Nama',
+    section: 'Seksyen',
+    module: 'Modul',
+    date: 'Tarikh',
+    attempt: 'Cubaan',
+    offlineSaved: 'Tiada talian. Jawapan disimpan dalam telefon dan akan dihantar secara automatik bila talian kembali.',
+    queueSent: 'Jawapan tertangguh telah dihantar.',
+    queueWaiting: 'jawapan menunggu untuk dihantar.',
+    error: 'Ralat',
+    tryAgain: 'Cuba lagi',
+    ID_NOT_FOUND: 'No. Pekerja tidak berdaftar atau tidak aktif.',
+    MODULE_NOT_FOUND: 'Modul tidak dijumpai atau belum dibuka.',
+    greetMorning: 'Selamat pagi',
+    greetNoon: 'Selamat tengah hari',
+    greetAfternoon: 'Selamat petang',
+    greetEvening: 'Selamat malam',
+    ob1T: 'Tonton dan belajar',
+    ob1D: 'Video pendek dan perkara penting tentang keselamatan di tempat kerja anda.',
+    ob2T: 'Jawab kuiz',
+    ob2D: 'Lihat jawapan betul serta-merta selepas setiap soalan.',
+    ob3T: 'Kumpul lencana',
+    ob3D: 'Lulus modul untuk dapat sijil, mata dan lencana. Bantu seksyen anda ke tempat pertama!',
+    skip: 'Langkau',
+    getStarted: 'Mula sekarang',
+    check: 'Semak',
+    isThisYou: 'Adakah ini anda?',
+    yesMe: 'Ya, ini saya',
+    notMe: 'Bukan saya',
+    navModules: 'Modul',
+    navAwards: 'Pencapaian',
+    navProfile: 'Profil',
+    nextForYou: 'Seterusnya untuk anda',
+    allDoneTitle: 'Semua modul selesai!',
+    allDoneSub: 'Anda telah lengkapkan semua latihan. Modul baharu akan muncul setiap bulan.',
+    tipTitle: 'Tip keselamatan hari ini',
+    anotherTip: 'Tip lain',
+    sectionRank: 'Kedudukan seksyen anda',
+    rankOf: 'No. {r} daripada {n} seksyen',
+    seeAll: 'Lihat semua',
+    points: 'mata',
+    level: 'Tahap',
+    filterAll: 'Semua',
+    filterTodo: 'Perlu buat',
+    filterDone: 'Selesai',
+    whatYouLearn: 'Apa yang anda akan belajar',
+    morePoints: '+{n} lagi',
+    startLearning: 'Mula belajar',
+    learnAgain: 'Belajar semula',
+    viewCert: 'Lihat sijil',
+    lastResult: 'Keputusan terakhir',
+    keyPointsTitle: 'Perkara penting',
+    keyPointsHint: 'Tekan setiap kad bila anda faham.',
+    understood: 'Faham',
+    stepKey: 'Ingat',
+    correctFb: 'Betul!',
+    wrongFb: 'Kurang tepat',
+    theAnswerIs: 'Jawapan betul: {x}',
+    seeResult: 'Lihat keputusan',
+    checking: 'Menyemak...',
+    noConnection: 'Tiada talian. Sila cuba lagi.',
+    SESSION_EXPIRED: 'Sesi kuiz tamat. Sila mula semula.',
+    leaveQuiz: 'Keluar dari kuiz? Jawapan anda tidak akan direkod.',
+    pointsEarned: '+{n} mata',
+    newBadge: 'Lencana baharu!',
+    great: 'Hebat!',
+    saveCert: 'Simpan sijil',
+    myPoints: 'Mata saya',
+    nextLevel: '{n} mata lagi ke tahap {l}',
+    maxLevel: 'Tahap tertinggi dicapai!',
+    badgesTitle: 'Lencana',
+    sectionBoard: 'Kedudukan seksyen',
+    yourSection: 'Seksyen anda',
+    boardNote: 'Peratus modul selesai bagi setiap seksyen.',
+    howToUse: 'Cara guna',
+    language: 'Bahasa',
+    switchUser: 'Tukar pengguna',
+    version: 'Versi',
+    lv: ['Perantis', 'Peka', 'Pelindung', 'Wira', 'Juara'],
+    b_first: ['Langkah Pertama', 'Lulus modul pertama'],
+    b_perfect: ['Skor Sempurna', 'Dapat 100% dalam satu modul'],
+    b_oneshot: ['Sekali Cuba', 'Lulus modul pada cubaan pertama'],
+    b_three: ['Rajin Belajar', 'Lulus 3 modul'],
+    b_basic: ['Asas Lengkap', 'Selesai semua modul Asas Keselamatan'],
+    b_clear: ['Tiada Tertunggak', 'Semua modul anda selesai'],
+    // dashboard
+    dashTitle: 'Dashboard Latihan',
+    pinSection: 'Masukkan PIN seksyen',
+    open: 'Buka',
+    wrongPin: 'PIN salah',
+    refresh: 'Muat semula',
+    workers: 'Pekerja',
+    completion: 'Tamat',
+    overdue: 'Lewat',
+    notStarted: 'Belum mula',
+    bySection: 'Tamat ikut seksyen dan modul',
+    list: 'Senarai pekerja',
+    all: 'Semua',
+    status: 'Status',
+    lastPass: 'Lulus terakhir',
+    due: 'Tarikh ulang',
+    export: 'Muat turun CSV',
+    updated: 'Dikemas kini',
+    noRows: 'Tiada rekod.'
+  },
+  en: {
+    appTitle: 'Safety E-Learning',
+    appSub: 'Study, take the quiz, results recorded',
+    tagline: 'Safety training in your hands',
+    staffId: 'Staff ID',
+    idPlaceholder: 'Example: 100234',
+    login: 'Log in',
+    loggingIn: 'Checking...',
+    logout: 'Log out',
+    welcome: 'Welcome',
+    modulesDone: 'modules done',
+    allDone: 'Well done! All your modules are complete.',
+    keepGoing: 'Keep going! {n} more to go.',
+    toDo: 'To do',
+    completed: 'Completed',
+    nothingToDo: 'Nothing outstanding. Great job!',
+    noModules: 'No modules for your section yet.',
+    home: 'Home',
+    records: 'My Records',
+    recordsTitle: 'My training records',
+    recordsEmpty: 'No records yet. Start your first module.',
+    attempts: 'attempts',
+    passedCount: 'passed',
+    min: 'min',
+    questions: 'questions',
+    passMark: 'Pass',
+    passed: 'Passed',
+    notTaken: 'Not taken',
+    failedLast: 'Not passed yet',
+    dueSoonChip: 'Refresh before',
+    overdueChip: 'Refresher due',
+    newChip: 'New',
+    catBasic: 'Basic Safety',
+    catSection: 'Section SWI',
+    start: 'Start',
+    continueBtn: 'Continue',
+    redo: 'Redo',
+    back: 'Back',
+    stepStudy: 'Study',
+    stepQuiz: 'Quiz',
+    stepResult: 'Result',
+    page: 'Part',
+    prev: 'Previous',
+    next: 'Next',
+    startQuiz: 'Start quiz',
+    watchToEnd: 'Watch the video to the end to continue.',
+    watched: 'Video completed.',
+    noSkip: 'You cannot skip ahead in this video.',
+    openPdf: 'Open PDF',
+    readPdf: 'Open and read the document to continue.',
+    openLink: 'Open material',
+    noMaterial: 'No material for this module. You can go straight to the quiz.',
+    question: 'Question',
+    of: 'of',
+    submit: 'Submit answers',
+    sending: 'Sending...',
+    score: 'Score',
+    correctOf: '{c} correct out of {n}',
+    resultPass: 'PASSED',
+    resultFail: 'NOT PASSED',
+    passMsg: 'Well done! Your result has been recorded.',
+    failMsg: 'The pass mark is {p}%. Review the material and try again.',
+    review: 'Review of wrong answers',
+    yourAnswer: 'Your answer',
+    correctAnswer: 'Correct answer',
+    retry: 'Review and try again',
+    toHome: 'Back to home',
+    cert: 'Certificate of Completion',
+    certIntro: 'This is to certify that',
+    certBody: 'has successfully completed the module',
+    certNote: 'Take a screenshot as proof.',
+    name: 'Name',
+    section: 'Section',
+    module: 'Module',
+    date: 'Date',
+    attempt: 'Attempt',
+    offlineSaved: 'No connection. Your answers are saved on this phone and will be sent automatically when you are back online.',
+    queueSent: 'Pending answers have been sent.',
+    queueWaiting: 'answers waiting to be sent.',
+    error: 'Error',
+    tryAgain: 'Try again',
+    ID_NOT_FOUND: 'Staff ID not registered or not active.',
+    MODULE_NOT_FOUND: 'Module not found or not released yet.',
+    greetMorning: 'Good morning',
+    greetNoon: 'Good afternoon',
+    greetAfternoon: 'Good afternoon',
+    greetEvening: 'Good evening',
+    ob1T: 'Watch and learn',
+    ob1D: 'Short videos and key points about safety at your workplace.',
+    ob2T: 'Take the quiz',
+    ob2D: 'See the right answer straight after every question.',
+    ob3T: 'Collect badges',
+    ob3D: 'Pass modules to earn certificates, points and badges. Help your section reach number one!',
+    skip: 'Skip',
+    getStarted: 'Get started',
+    check: 'Check',
+    isThisYou: 'Is this you?',
+    yesMe: 'Yes, this is me',
+    notMe: 'Not me',
+    navModules: 'Modules',
+    navAwards: 'Awards',
+    navProfile: 'Profile',
+    nextForYou: 'Next for you',
+    allDoneTitle: 'All modules done!',
+    allDoneSub: 'You have completed all your training. New modules appear every month.',
+    tipTitle: 'Safety tip of the day',
+    anotherTip: 'Another tip',
+    sectionRank: 'Your section ranking',
+    rankOf: 'No. {r} of {n} sections',
+    seeAll: 'See all',
+    points: 'points',
+    level: 'Level',
+    filterAll: 'All',
+    filterTodo: 'To do',
+    filterDone: 'Done',
+    whatYouLearn: 'What you will learn',
+    morePoints: '+{n} more',
+    startLearning: 'Start learning',
+    learnAgain: 'Learn again',
+    viewCert: 'View certificate',
+    lastResult: 'Last result',
+    keyPointsTitle: 'Key points',
+    keyPointsHint: 'Tap each card once you understand it.',
+    understood: 'Got it',
+    stepKey: 'Remember',
+    correctFb: 'Correct!',
+    wrongFb: 'Not quite',
+    theAnswerIs: 'Correct answer: {x}',
+    seeResult: 'See result',
+    checking: 'Checking...',
+    noConnection: 'No connection. Please try again.',
+    SESSION_EXPIRED: 'Quiz session ended. Please start again.',
+    leaveQuiz: 'Leave the quiz? Your answers will not be recorded.',
+    pointsEarned: '+{n} points',
+    newBadge: 'New badge!',
+    great: 'Great!',
+    saveCert: 'Save certificate',
+    myPoints: 'My points',
+    nextLevel: '{n} more points to {l}',
+    maxLevel: 'Top level reached!',
+    badgesTitle: 'Badges',
+    sectionBoard: 'Section ranking',
+    yourSection: 'Your section',
+    boardNote: 'Percentage of modules completed in each section.',
+    howToUse: 'How to use',
+    language: 'Language',
+    switchUser: 'Switch user',
+    version: 'Version',
+    lv: ['Apprentice', 'Aware', 'Protector', 'Hero', 'Champion'],
+    b_first: ['First Step', 'Pass your first module'],
+    b_perfect: ['Perfect Score', 'Score 100% in a module'],
+    b_oneshot: ['First Try', 'Pass a module on the first attempt'],
+    b_three: ['Keen Learner', 'Pass 3 modules'],
+    b_basic: ['Basics Complete', 'Finish all Basic Safety modules'],
+    b_clear: ['All Clear', 'All your modules are done'],
+    dashTitle: 'Training Dashboard',
+    pinSection: 'Enter section PIN',
+    open: 'Open',
+    wrongPin: 'Wrong PIN',
+    refresh: 'Refresh',
+    workers: 'Workers',
+    completion: 'Completed',
+    overdue: 'Overdue',
+    notStarted: 'Not started',
+    bySection: 'Completion by section and module',
+    list: 'Worker list',
+    all: 'All',
+    status: 'Status',
+    lastPass: 'Last pass',
+    due: 'Refresher due',
+    export: 'Download CSV',
+    updated: 'Updated',
+    noRows: 'No records.'
+  }
+};
+
+function store(key, value) {
+  try {
+    if (value === undefined) return JSON.parse(localStorage.getItem(key));
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) { return null; }
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body {
-  font-family: var(--body); background: var(--bg); color: var(--ink);
-  font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%;
+function lang() { return store('lang') || 'bm'; }
+function t(key, vars) {
+  let s = (I18N[lang()] || I18N.bm)[key];
+  if (s === undefined) s = I18N.bm[key];
+  if (s === undefined) s = key;
+  if (vars && typeof s === 'string') Object.keys(vars).forEach(k => { s = s.replace('{' + k + '}', vars[k]); });
+  return s;
 }
-h1, h2, h3 { font-family: var(--head); line-height: 1.25; margin: 0; }
-h1 { font-size: 22px; font-weight: 700; }
-h2 { font-size: 17px; font-weight: 600; }
-main { max-width: 720px; margin: 0 auto; padding: 16px 14px 96px; }
-main.wide { max-width: 1100px; padding-bottom: 48px; }
-.hidden { display: none !important; }
-.muted { color: var(--muted); font-size: 14px; }
-.center { text-align: center; }
+function pick(bm, en) { return lang() === 'en' ? (en || bm) : (bm || en); }
 
-/* ---------- header ---------- */
-header.top {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; gap: 10px;
-  background: var(--navy); color: #fff; padding: 10px 14px; min-height: 56px;
+/* ---------- Daily safety tips (edit freely: [BM, EN]) ---------- */
+const TIPS = [
+  ['Pegang susur tangan setiap kali menggunakan tangga.', 'Always hold the handrail on the stairs.'],
+  ['Laporkan tindakan dan keadaan tidak selamat (UAUC) dengan segera.', 'Report unsafe acts and conditions (UAUC) right away.'],
+  ['Pakai PPE yang betul untuk tugas anda, setiap masa.', 'Wear the right PPE for your task, every time.'],
+  ['Jangan halang laluan kecemasan dan pintu keluar.', 'Never block emergency routes and exits.'],
+  ['Kenali titik berkumpul anda sebelum kecemasan berlaku.', 'Know your assembly point before an emergency happens.'],
+  ['Baca label dan SDS sebelum menggunakan bahan kimia.', 'Read the label and SDS before using a chemical.'],
+  ['Angkat dengan kaki, bukan belakang. Minta bantuan untuk beban berat.', 'Lift with your legs, not your back. Ask for help with heavy loads.'],
+  ['Jangan tanggalkan atau pintas pengadang mesin.', 'Never remove or bypass machine guards.'],
+  ['Pastikan kawasan kerja bersih dan tersusun.', 'Keep your work area clean and tidy.'],
+  ['Simpan telefon semasa berjalan di kawasan pengeluaran.', 'Put your phone away when walking on the production floor.'],
+  ['Berhenti dan tanya jika anda tidak pasti cara yang selamat.', 'Stop and ask if you are unsure of the safe way.'],
+  ['Ikut laluan pejalan kaki dan beri laluan kepada forklift.', 'Use pedestrian walkways and give way to forklifts.']
+];
+
+/* ---------- Helpers ---------- */
+function $(sel) { return document.querySelector(sel); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
-header.top .title { flex: 1; font-family: var(--head); font-weight: 600; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-header.top .brand-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--green); display: flex; align-items: center; justify-content: center; flex: none; }
-header.top .logo { height: 28px; width: auto; display: block; flex: none; }
-header.top .back { color: #fff; text-decoration: none; font-size: 22px; width: 32px; text-align: center; }
-header.top .lang { display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; overflow: hidden; }
-header.top .lang button { background: transparent; color: #fff; border: 0; padding: 6px 10px; font-size: 13px; cursor: pointer; font-weight: 600; }
-header.top .lang button.on { background: #fff; color: var(--navy); }
-.icon-btn { background: transparent; border: 0; color: #fff; padding: 6px; cursor: pointer; display: flex; border-radius: 8px; }
-.icon-btn:hover { background: rgba(255,255,255,.1); }
-
-/* ---------- cards, buttons, forms ---------- */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-input[type=text], input[type=password], input[type=tel], select {
-  width: 100%; font-size: 18px; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-family: var(--body); color: var(--ink);
+function fmtDate(d) {
+  if (!d) return '-';
+  const x = new Date(d);
+  if (isNaN(x)) return '-';
+  return String(x.getDate()).padStart(2, '0') + '/' + String(x.getMonth() + 1).padStart(2, '0') + '/' + x.getFullYear();
 }
-input:focus, select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(29,138,76,.15); }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 50px; padding: 12px 20px; border-radius: 12px; border: 0;
-  background: var(--green); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none;
-  font-family: var(--head); transition: transform .08s, background .15s;
+function fmtTime(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
 }
-.btn:active { transform: scale(.98); }
-.btn:hover { background: var(--green-2); }
-.btn.block { width: 100%; }
-.btn.light { background: #e8eef5; color: var(--navy); }
-.btn.light:hover { background: #dce5ef; }
-.btn.good { background: var(--green); }
-.btn.navy { background: var(--navy); }
-.btn:disabled { background: #c6ced8; color: #fff; cursor: not-allowed; transform: none; }
-.row { display: flex; gap: 10px; }
-.row > * { flex: 1; }
-.link { background: none; border: 0; color: var(--green); font-size: 14px; padding: 0; cursor: pointer; text-decoration: underline; font-weight: 600; }
-
-.msg { border-radius: 12px; padding: 11px 13px; margin: 10px 0; font-size: 14px; }
-.msg.err { background: var(--red-bg); color: var(--red); }
-.msg.ok { background: var(--green-bg); color: var(--green); }
-.msg.warn { background: var(--amber-bg); color: #8a5a00; }
-
-.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-.chip.good { background: var(--green-bg); color: var(--green); }
-.chip.bad { background: var(--red-bg); color: var(--red); }
-.chip.warn { background: var(--amber-bg); color: #8a5a00; }
-.chip.none { background: #eceff3; color: var(--muted); }
-.chip.new { background: var(--amber); color: var(--navy); }
-
-.spinner { width: 30px; height: 30px; border: 3px solid #d5dbe4; border-top-color: var(--green); border-radius: 50%; animation: spin .8s linear infinite; margin: 28px auto; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.skeleton { background: linear-gradient(90deg, #e8ecf1 0, #f3f5f8 50%, #e8ecf1 100%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: var(--radius); }
-@keyframes shimmer { to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .skeleton, .spinner { animation: none; } }
-
-/* ---------- login ---------- */
-.login-hero { background: var(--navy); color: #fff; border-radius: 20px; padding: 28px 22px 24px; margin-bottom: 16px; position: relative; overflow: hidden; }
-.login-hero .badge { width: 56px; height: 56px; border-radius: 16px; background: var(--green); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-.login-hero h1 { font-size: 26px; }
-.login-hero p { margin: 6px 0 0; color: rgba(255,255,255,.75); }
-.login-hero .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(45deg, var(--amber) 0 12px, var(--navy) 12px 24px); }
-.field { margin-bottom: 14px; }
-.hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
-.pin-input { letter-spacing: .5em; font-family: var(--head); }
-
-/* ---------- home ---------- */
-.hero { background: var(--navy); color: #fff; border-radius: 20px; padding: 20px; display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
-.hero .hello { font-size: 14px; color: rgba(255,255,255,.7); }
-.hero .who { font-family: var(--head); font-size: 20px; font-weight: 600; line-height: 1.2; }
-.hero .meta { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 2px; }
-.hero .nudge { margin-top: 10px; font-size: 14px; color: var(--amber); font-weight: 600; }
-.hero .info { flex: 1; min-width: 0; }
-.ring-label { font-family: var(--head); font-size: 20px; font-weight: 700; fill: #fff; }
-.ring-sub { font-size: 10px; fill: rgba(255,255,255,.7); }
-.ring-arc { transition: stroke-dashoffset .8s ease; }
-
-.section-head { display: flex; align-items: center; justify-content: space-between; margin: 20px 2px 10px; }
-.section-head h2 { font-size: 16px; }
-.count { background: #e3e8ef; color: var(--muted); font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; }
-
-.mcard {
-  display: flex; gap: 12px; align-items: stretch; text-decoration: none; color: inherit;
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; margin-bottom: 10px;
-  box-shadow: var(--shadow); transition: transform .1s, box-shadow .15s;
+function uid() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
-.mcard:active { transform: scale(.99); }
-.mcard:hover { box-shadow: 0 2px 4px rgba(15,34,56,.08), 0 10px 24px rgba(15,34,56,.08); }
-.thumb { width: 118px; flex: none; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--navy-2); position: relative; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.thumb .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--head); font-weight: 700; font-size: 18px; letter-spacing: .04em; }
-.thumb .play { position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%; background: rgba(15,34,56,.75); display: flex; align-items: center; justify-content: center; }
-.thumb .done-badge { position: absolute; inset: 0; background: rgba(29,138,76,.55); display: flex; align-items: center; justify-content: center; }
-.mbody { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
-.mcat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--green); }
-.mtitle { font-family: var(--head); font-weight: 600; font-size: 15px; line-height: 1.3; }
-.mmeta { font-size: 12.5px; color: var(--muted); }
-.mchips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
-.empty { text-align: center; padding: 22px 12px; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); }
-
-/* bottom nav */
-nav.tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #fff; border-top: 1px solid var(--line);
-  display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom);
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
 }
-nav.tabs button { flex: 1; max-width: 240px; background: none; border: 0; padding: 9px 0 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; font-family: var(--body); }
-nav.tabs button.on { color: var(--green); }
+function initials(n) { return String(n || '?').trim().split(/\s+/).slice(0, 2).map(s => s[0]).join('').toUpperCase(); }
 
-/* records */
-.rec { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.rec:last-child { border-bottom: 0; }
-.rec .sc { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: 700; font-size: 14px; flex: none; }
-.rec .sc.good { background: var(--green-bg); color: var(--green); }
-.rec .sc.bad { background: var(--red-bg); color: var(--red); }
-.rec .rt { font-weight: 600; font-size: 15px; }
-.rec .rm { font-size: 13px; color: var(--muted); }
-.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-.mini-stats div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; text-align: center; }
-.mini-stats b { display: block; font-family: var(--head); font-size: 22px; }
-.mini-stats span { font-size: 12px; color: var(--muted); }
-
-/* ---------- module page ---------- */
-.steps { display: flex; gap: 6px; margin: 2px 0 14px; }
-.steps .s { flex: 1; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); }
-.steps .s .bar { height: 5px; border-radius: 99px; background: #dfe4ea; margin-bottom: 6px; }
-.steps .s.on { color: var(--navy); }
-.steps .s.on .bar { background: var(--green); }
-.steps .s.done .bar { background: var(--green); opacity: .45; }
-.mod-title { margin-bottom: 4px; }
-.sub { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
-
-.viewer { background: #000; border-radius: var(--radius); overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 200px; box-shadow: var(--shadow); }
-.viewer img { width: 100%; height: auto; display: block; background: #fff; }
-.viewer video { width: 100%; display: block; background: #000; max-height: 70vh; }
-.viewer .video { position: relative; width: 100%; padding-top: 56.25%; }
-.viewer .video > div, .viewer .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
-.viewer.doc { background: #fff; border: 1px solid var(--line); flex-direction: column; gap: 12px; padding: 28px 16px; }
-.watchbar { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); }
-.watchbar .track { flex: 1; height: 6px; background: #dfe4ea; border-radius: 99px; overflow: hidden; }
-.watchbar .fill { height: 100%; width: 0; background: var(--green); transition: width .3s; }
-.nav { display: flex; gap: 10px; margin-top: 14px; }
-.nav .btn { flex: 1; }
-
-.qcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 16px; box-shadow: var(--shadow); }
-.qnum { font-size: 13px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .05em; }
-.qtext { font-family: var(--head); font-size: 18px; font-weight: 600; margin: 6px 0 16px; line-height: 1.4; }
-.qimg { width: 100%; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--line); }
-.dots { display: flex; gap: 6px; justify-content: center; margin: 14px 0 0; }
-.dots i { width: 8px; height: 8px; border-radius: 50%; background: #d5dbe4; display: block; }
-.dots i.on { background: var(--green); width: 22px; border-radius: 99px; }
-.dots i.ans { background: #9ccdb1; }
-.opt {
-  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-  background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px;
-  font-size: 16px; color: var(--ink); cursor: pointer; font-family: var(--body); transition: border-color .12s, background .12s;
+/* ---------- Material helpers ---------- */
+function ytId(url) {
+  const m = String(url).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+  return m ? m[1] : null;
 }
-.opt .k {
-  flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line);
-  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--muted); font-family: var(--head);
+function driveId(url) {
+  const m = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]{20,})/);
+  return m ? m[1] : null;
 }
-.opt.sel { border-color: var(--green); background: #f0f9f4; }
-.opt.sel .k { background: var(--green); border-color: var(--green); color: #fff; }
+function isVideoFile(url) { return /\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(url); }
+function imageSrc(url) {
+  const d = driveId(url);
+  return d ? `https://drive.google.com/thumbnail?id=${d}&sz=w1600` : url;
+}
+/* Card picture: Thumbnail column, else the YouTube cover, else none */
+function moduleThumb(m) {
+  if (m.thumbnail) return imageSrc(m.thumbnail);
+  for (const l of (m.links || [])) {
+    const y = ytId(l);
+    if (y) return `https://img.youtube.com/vi/${y}/hqdefault.jpg`;
+    if (/\.(jpe?g|png|webp)(\?|$)/i.test(l)) return imageSrc(l);
+  }
+  return '';
+}
+function isNew(m) {
+  if (!m.releaseDate) return false;
+  const d = new Date(m.releaseDate);
+  return !isNaN(d) && (Date.now() - d.getTime()) < 14 * 864e5;
+}
 
-.result { background: var(--navy); color: #fff; border-radius: 20px; padding: 24px 18px; text-align: center; margin-bottom: 16px; }
-.result .verdict { display: inline-block; font-family: var(--head); font-weight: 700; letter-spacing: .1em; padding: 5px 16px; border-radius: 999px; margin-top: 10px; }
-.result .verdict.good { background: var(--green); }
-.result .verdict.bad { background: var(--red); }
-.result p { color: rgba(255,255,255,.8); margin: 10px 0 0; }
-.wrong { border-top: 1px solid var(--line); padding: 12px 0; }
-.wrong:first-of-type { border-top: 0; }
-.wrong .q { font-weight: 600; margin-bottom: 6px; }
-.wrong .a { font-size: 14px; }
-.wrong .a.x { color: var(--red); }
-.wrong .a.v { color: var(--green); }
-.wrong .why { font-size: 14px; color: var(--muted); margin-top: 4px; }
+/* ---------- Header ---------- */
+function renderHeader(title, backHref, opts) {
+  opts = opts || {};
+  const old = document.querySelector('header.top');
+  if (old) old.remove();
+  const h = document.createElement('header');
+  h.className = 'top';
+  h.innerHTML =
+    (backHref ? `<a class="back" href="${backHref}" aria-label="${t('back')}">&#8592;</a>` : '') +
+    `<img class="logo" src="${CONFIG.LOGO}" alt="${esc(CONFIG.COMPANY)}" onerror="this.remove()">` +
+    `<div class="title">${esc(title)}</div>` +
+    `<div class="lang"><button data-l="bm" class="${lang() === 'bm' ? 'on' : ''}">BM</button>` +
+    `<button data-l="en" class="${lang() === 'en' ? 'on' : ''}">EN</button></div>` +
+    (opts.logout ? `<button class="icon-btn" id="logoutBtn" aria-label="${t('logout')}" title="${t('logout')}">${logoutIcon()}</button>` : '');
+  h.querySelectorAll('.lang button').forEach(b => b.onclick = () => { store('lang', b.dataset.l); location.reload(); });
+  document.body.prepend(h);
+  if (opts.logout) h.querySelector('#logoutBtn').onclick = opts.logout;
+}
+function shieldIcon(s) {
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg>`;
+}
+function logoutIcon() {
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>`;
+}
+/* SVG progress ring */
+function ring(pct, size, stroke, color, label, sub) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(label)} ${esc(sub || '')}">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="${stroke}"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${size / 2} ${size / 2})" class="ring-arc"/>
+    <text x="50%" y="${sub ? '46%' : '50%'}" text-anchor="middle" dominant-baseline="central" class="ring-label">${esc(label)}</text>
+    ${sub ? `<text x="50%" y="66%" text-anchor="middle" dominant-baseline="central" class="ring-sub">${esc(sub)}</text>` : ''}
+  </svg>`;
+}
 
-.cert { background: #fff; border-radius: 16px; padding: 6px; box-shadow: var(--shadow); margin-bottom: 16px; }
-.cert .inner { border: 2px solid var(--navy); border-radius: 12px; padding: 22px 16px; text-align: center; position: relative; }
-.cert .seal { width: 54px; height: 54px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
-.cert .ct { font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--green); text-transform: uppercase; }
-.cert .ci { font-size: 13px; color: var(--muted); margin-top: 12px; }
-.cert .cn { font-family: var(--head); font-size: 22px; font-weight: 700; color: var(--navy); margin: 2px 0; }
-.cert .cm { font-family: var(--head); font-size: 17px; font-weight: 600; margin: 2px 0 12px; }
-.cert .cgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px dashed var(--line); padding-top: 12px; font-size: 13px; }
-.cert .cgrid b { display: block; font-size: 14px; color: var(--ink); }
-.cert .cgrid span { color: var(--muted); }
-.cert .stripe { height: 6px; border-radius: 0 0 10px 10px; background: repeating-linear-gradient(45deg, var(--amber) 0 12px, var(--navy) 12px 24px); margin: 6px -6px -6px; }
+/* ---------- API ---------- */
+class ApiError extends Error {
+  constructor(code) { super(I18N.bm[code] ? t(code) : code); this.code = code; }
+}
 
-/* ---------- dashboard (shared) ---------- */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
-.stat .v { font-family: var(--head); font-size: 26px; font-weight: 700; }
-.stat .l { font-size: 13px; color: var(--muted); }
-@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-.tbl-wrap { overflow-x: auto; }
-table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-table.tbl th, table.tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-table.tbl th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; background: #f7f9fb; }
-.bar { display: flex; align-items: center; gap: 8px; min-width: 120px; }
-.bar .track { flex: 1; height: 8px; background: #e3e7ed; border-radius: 99px; overflow: hidden; }
-.bar .fill { height: 100%; background: var(--green); }
-.filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-.filters select { font-size: 14px; padding: 9px; }
-@media (max-width: 560px) { .filters { grid-template-columns: 1fr; } }
+async function apiGet(action, params) {
+  const u = new URL(CONFIG.API_URL);
+  u.searchParams.set('action', action);
+  Object.keys(params || {}).forEach(k => u.searchParams.set(k, params[k]));
+  const r = await fetch(u.toString());
+  const j = await r.json();
+  if (!j.ok) throw new ApiError(j.error || 'Error');
+  return j;
+}
 
-/* =====================================================================
-   v3 worker app
-   ===================================================================== */
-main { padding-bottom: 28px; }
-body.has-tabs main { padding-bottom: 96px; }
-#view.enter { animation: viewIn .28s ease-out; }
-@keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { #view.enter { animation: none; } }
-.small { font-size: 12px; }
-button { font-family: inherit; }
+async function apiPost(body) {
+  // no Content-Type header = text/plain, which Apps Script accepts without a CORS preflight
+  const r = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok) throw new ApiError(j.error || 'Error');
+  return j;
+}
 
-header.top.clear { position: absolute; left: 0; right: 0; background: transparent; }
-header.top.clear .icon-btn { background: rgba(15,34,56,.55); }
-.avatar-btn { width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: var(--green); color: #fff;
-  font-family: var(--head); font-weight: 700; font-size: 13px; cursor: pointer; flex: none; }
-.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center;
-  font-family: var(--head); font-weight: 700; flex: none; }
-.avatar.lg { width: 56px; height: 56px; font-size: 20px; }
-.avatar.xl { width: 72px; height: 72px; font-size: 26px; }
-.who-row { display: flex; align-items: center; gap: 14px; }
-.who-name { font-family: var(--head); font-weight: 700; font-size: 19px; }
+/* ---------- Session (worker), offline queue ---------- */
+function getWorker() { return store('worker'); }
+function authBody(extra) {
+  const w = getWorker() || {};
+  return Object.assign({ staffId: w.staffId }, extra || {});
+}
+function isAuthError(e) { return e && e.code === 'ID_NOT_FOUND'; }
+function signOut() { store('worker', null); location.href = 'index.html'; }
 
-/* bottom tabs: 4 items */
-nav.tabs { box-shadow: 0 -4px 16px rgba(15,34,56,.06); }
-nav.tabs button { position: relative; }
-nav.tabs button.on::before { content: ''; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--green); }
+function queueAttempt(body) {
+  const q = store('queue') || [];
+  q.push(body);
+  store('queue', q);
+}
 
-/* empty and error states */
-.empty-state { text-align: center; padding: 48px 16px; color: var(--muted); }
-.empty-state h2 { color: var(--ink); margin: 12px 0 6px; }
-.empty-state p { margin: 0 0 18px; }
-.spinner.sm { width: 22px; height: 22px; margin: 8px auto; border-width: 2.5px; }
-
-/* onboarding */
-.welcome { min-height: calc(100vh - 120px); display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 10px 4px; }
-.wslide { animation: viewIn .3s ease-out; }
-.wart { position: relative; width: 210px; height: 210px; margin: 0 auto 26px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.wart .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: repeating-linear-gradient(45deg, var(--amber) 0 14px, var(--navy) 14px 28px); }
-.wcircle { width: 128px; height: 128px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; }
-.welcome h1 { font-size: 26px; margin-bottom: 10px; }
-.welcome p { color: var(--muted); max-width: 340px; margin: 0 auto; font-size: 16px; }
-.wdots { display: flex; gap: 8px; justify-content: center; margin: 28px 0; }
-.wdots i { width: 9px; height: 9px; border-radius: 99px; background: #cdd5df; transition: width .2s; }
-.wdots i.on { width: 26px; background: var(--green); }
-.wbtns { display: flex; gap: 10px; }
-.wbtns .btn { flex: 1; }
-
-/* home hero */
-.hero { gap: 16px; }
-.ringwrap { flex: none; }
-.hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.hchip { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-.hchip svg { color: var(--amber); }
-
-/* module cards (buttons) */
-.mcard { width: 100%; text-align: left; font: inherit; cursor: pointer; }
-.thumb img { position: absolute; inset: 0; z-index: 1; }
-.thumb .ph { flex-direction: column; gap: 4px; font-size: 12px; color: rgba(255,255,255,.85); }
-.thumb .ph svg { color: var(--green-2); }
-.thumb .play, .thumb .done-badge { z-index: 2; }
-.thumb .play { color: #fff; }
-.thumb .done-badge { color: #fff; }
-.thumb.wide { width: 100%; border-radius: 12px 12px 0 0; aspect-ratio: 16 / 9; }
-.thumb.wide .play { width: 46px; height: 46px; right: 50%; bottom: 50%; transform: translate(50%, 50%); }
-.thumb.hero { width: 100%; border-radius: 0; aspect-ratio: 16 / 10; }
-
-.feature { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow);
-  text-align: left; cursor: pointer; overflow: hidden; margin-bottom: 14px; font: inherit; color: inherit; transition: transform .1s; }
-.feature:active { transform: scale(.99); }
-.fbody { padding: 14px 16px 16px; }
-.ftitle { font-family: var(--head); font-weight: 700; font-size: 18px; margin: 2px 0 6px; }
-.frow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.btn.sm { min-height: 40px; padding: 8px 16px; font-size: 14px; }
-.celebrate { text-align: center; padding: 24px 16px; color: var(--green); }
-.celebrate h2 { color: var(--ink); margin: 8px 0 4px; }
-
-.tip { display: flex; align-items: flex-start; gap: 12px; background: var(--amber-bg); border-color: #f5dea6; }
-.tip-ic { width: 42px; height: 42px; border-radius: 12px; background: var(--amber); color: var(--navy); display: flex; align-items: center; justify-content: center; flex: none; }
-.tip-body { flex: 1; min-width: 0; }
-.tip-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #8a5a00; }
-.tip-text { font-weight: 600; margin-top: 3px; }
-.tip-text.flip { animation: viewIn .3s ease-out; }
-.tip .link { color: #8a5a00; white-space: nowrap; align-self: center; font-size: 13px; }
-
-.rankcard { display: flex; align-items: center; gap: 14px; width: 100%; font: inherit; color: inherit; cursor: pointer; text-align: left; }
-.rank-no { width: 54px; height: 54px; border-radius: 14px; background: var(--navy); color: #fff; font-family: var(--head); font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; flex: none; }
-.rankcard .tip-title { color: var(--green); }
-.rank-sub { font-weight: 600; margin: 2px 0 6px; }
-
-/* segmented filter */
-.seg { display: flex; background: #e4e9ef; border-radius: 12px; padding: 4px; margin-bottom: 14px; }
-.seg button { flex: 1; border: 0; background: transparent; padding: 9px 4px; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; }
-.seg button b { font-size: 12px; background: rgba(15,34,56,.08); border-radius: 99px; padding: 1px 7px; margin-left: 2px; }
-.seg button.on { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(15,34,56,.12); }
-
-/* detail */
-.detail-hero { margin: -16px -14px 0; }
-.detail { background: var(--bg); border-radius: 20px 20px 0 0; margin: -20px -14px 0; padding: 18px 16px 4px; position: relative; z-index: 3; }
-.detail h1 { font-size: 23px; margin: 2px 0 10px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px; }
-.facts span { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 600; color: var(--navy); }
-.facts svg { color: var(--green); }
-.desc { color: #3c4a5a; margin: 12px 0 14px; }
-.kplist { list-style: none; padding: 0; margin: 10px 0 0; }
-.kplist li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
-.kplist li svg { color: var(--green); flex: none; margin-top: 3px; }
-.lastres { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.okc { color: var(--green); } .badc { color: var(--red); }
-
-/* sticky bottom actions */
-.cta { position: sticky; bottom: 0; z-index: 10; display: flex; gap: 10px; background: rgba(242,245,248,.96); backdrop-filter: blur(6px);
-  margin: 14px -14px -28px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-.cta .btn { flex: 1; }
-.cta.static { position: static; background: none; border: 0; margin: 14px 0 0; padding: 0; backdrop-filter: none; }
-
-/* learn */
-.hint-line { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; min-height: 22px; margin: 10px 0 0; }
-.hint-line svg { color: var(--green); }
-.doc-ic { color: var(--navy); }
-.kpcards { display: grid; gap: 10px; }
-.kpc { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 14px;
-  font: inherit; font-size: 16px; color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
-.kpc:active { transform: scale(.99); }
-.kpn { width: 32px; height: 32px; border-radius: 10px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: 700; flex: none; }
-.kpt { flex: 1; font-weight: 600; }
-.kpok { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); color: transparent; display: flex; align-items: center; justify-content: center; flex: none; transition: all .15s; }
-.kpc.got { border-color: var(--green); background: #f0f9f4; }
-.kpc.got .kpok { background: var(--green); border-color: var(--green); color: #fff; animation: pop .25s ease-out; }
-@keyframes pop { 0% { transform: scale(.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
-
-/* quiz */
-.score-pill { display: inline-flex; align-items: center; gap: 4px; background: var(--green); color: #fff; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 5px 11px; }
-.qprog { display: flex; gap: 5px; margin: 2px 0 16px; }
-.qprog i { flex: 1; height: 7px; border-radius: 99px; background: #dfe4ea; }
-.qprog i.cur { background: var(--navy); }
-.qprog i.ok { background: var(--green); }
-.qprog i.no { background: var(--red); }
-.opt { position: relative; }
-.opt .ot { flex: 1; }
-.opt .om { flex: none; display: flex; }
-.opt:disabled { cursor: default; }
-.opt.checking { animation: pulse 1s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .55; } }
-.opt.right { border-color: var(--green); background: var(--green-bg); color: #0d5a30; }
-.opt.right .k { background: var(--green); border-color: var(--green); color: #fff; }
-.opt.right .om { color: var(--green); }
-.opt.wrong { border-color: var(--red); background: var(--red-bg); color: #8f201e; animation: shake .35s; }
-.opt.wrong .k { background: var(--red); border-color: var(--red); color: #fff; }
-.opt.wrong .om { color: var(--red); }
-@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
-.fbsheet { border-radius: 16px; padding: 16px; margin-top: 6px; animation: viewIn .25s ease-out; }
-.fbsheet.good { background: var(--green-bg); }
-.fbsheet.bad { background: var(--red-bg); }
-.fbhead { display: flex; align-items: center; gap: 8px; font-family: var(--head); font-weight: 700; font-size: 19px; }
-.fbsheet.good .fbhead { color: var(--green); }
-.fbsheet.bad .fbhead { color: var(--red); }
-.fbans { font-weight: 600; margin-top: 6px; }
-.fbwhy { color: #3c4a5a; margin: 6px 0 0; font-size: 15px; }
-.fbsheet .btn { margin-top: 14px; }
-
-/* result */
-.result .ring { margin: 0 auto; display: block; }
-.gain { display: inline-flex; align-items: center; gap: 6px; background: var(--amber); color: var(--navy); font-weight: 700; border-radius: 999px; padding: 6px 14px; margin-top: 10px; animation: pop .4s ease-out .6s both; }
-.result .sub2 { font-size: 15px; }
-#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; display: none; }
-.modal-bg { position: fixed; inset: 0; z-index: 70; background: rgba(15,34,56,.55); display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn .2s; }
-@keyframes fadeIn { from { opacity: 0; } }
-.modal { background: #fff; border-radius: 22px; padding: 26px 20px 20px; max-width: 360px; width: 100%; text-align: center; animation: pop .35s ease-out; }
-.mtag { display: inline-block; background: var(--amber); color: var(--navy); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border-radius: 99px; padding: 4px 12px; margin-bottom: 14px; }
-.bigbadge { width: 88px; height: 88px; border-radius: 50%; margin: 6px auto 10px; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px var(--green-bg); }
-.modal h2 { font-size: 20px; }
-.modal p { margin: 4px 0 18px; }
-
-/* awards */
-.levelcard { background: var(--navy); color: #fff; border-radius: 20px; padding: 18px; display: flex; gap: 16px; align-items: center; }
-.levelcard .hello { font-size: 13px; color: rgba(255,255,255,.7); }
-.levelcard .who { font-family: var(--head); font-weight: 700; font-size: 19px; }
-.levelcard .meta { font-size: 13px; color: rgba(255,255,255,.7); margin-top: 6px; }
-.lvl-badge { width: 64px; height: 64px; border-radius: 18px; background: var(--amber); color: var(--navy); font-family: var(--head); font-weight: 700; font-size: 30px; display: flex; align-items: center; justify-content: center; flex: none; }
-.lvbar { height: 8px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; margin-top: 10px; }
-.lvbar div { height: 100%; background: var(--green-2); border-radius: 99px; }
-.badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-@media (min-width: 560px) { .badges { grid-template-columns: repeat(6, 1fr); } }
-.bdg { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px; text-align: center; box-shadow: var(--shadow); }
-.bic { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; background: #e9edf2; color: #9aa6b4; }
-.bdg.got .bic { background: var(--green); color: #fff; box-shadow: 0 0 0 4px var(--green-bg); }
-.bn { font-weight: 700; font-size: 13px; line-height: 1.25; }
-.bd { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
-.bp { font-size: 11px; font-weight: 700; color: var(--green); margin-top: 4px; }
-.bdg:not(.got) .bn { color: var(--muted); }
-.lb { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-radius: 12px; }
-.lb.me { background: #f0f9f4; }
-.lbr { width: 32px; height: 32px; border-radius: 50%; background: #e9edf2; color: var(--muted); font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; font-family: var(--head); }
-.lbr.top1 { background: var(--amber); color: var(--navy); }
-.lbr.top2 { background: #cfd6de; color: var(--navy); }
-.lbr.top3 { background: #e2b48a; color: var(--navy); }
-.lbn { font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-/* profile */
-.pcard { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
-.setting { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
-.setting .lang { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.setting .lang button { background: #fff; border: 0; padding: 8px 14px; font-weight: 700; cursor: pointer; color: var(--muted); }
-.setting .lang button.on { background: var(--navy); color: #fff; }
-button.rec { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; color: inherit; cursor: pointer; }
-button.rec:last-child { border-bottom: 0; }
-.menu { padding: 6px; }
-.menu button { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 13px 10px; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; border-radius: 10px; }
-.menu button:hover { background: #f3f6f9; }
-.menu button svg { color: var(--green); }
-.menu button.danger, .menu button.danger svg { color: var(--red); }
-
-/* toast */
-.toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px); z-index: 80; background: var(--navy); color: #fff; padding: 11px 16px;
-  border-radius: 12px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s; max-width: 90%; text-align: center; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-.toast.bad { background: var(--red); }
-.toast.good { background: var(--green); }
-
-/* company logo */
-.hlogo { height: 28px; width: auto; display: block; flex: none; padding-right: 10px; margin-right: 2px; border-right: 1px solid rgba(255,255,255,.25); }
-header.top .hlogo + .title { font-size: 15px; }
-.hero-logo { height: 58px; width: auto; display: block; margin-bottom: 18px; }
-.welcome-logo { height: 46px; width: auto; display: block; margin: 0 auto 26px; }
-.cert-logo { height: 52px; width: auto; display: block; margin: 0 auto 12px; }
+async function flushQueue() {
+  const q = store('queue') || [];
+  if (!q.length) return { sent: 0, left: 0 };
+  const left = [];
+  let sent = 0;
+  for (const item of q) {
+    try { await apiPost(item); sent++; }
+    catch (e) { if (!(e instanceof ApiError)) left.push(item); } // network problem: keep for later
+  }
+  store('queue', left);
+  return { sent, left: left.length };
+}

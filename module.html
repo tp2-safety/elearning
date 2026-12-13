@@ -2,20 +2,13 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f2238">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safety E-Learning</title>
-<link rel="stylesheet" href="app.css">
+<script>
+  // old links and QR codes (module.html?id=STR01) open the module inside the app
+  var id = new URLSearchParams(location.search).get('id');
+  location.replace('index.html' + (id ? '#/m/' + encodeURIComponent(id) : ''));
+</script>
 </head>
-<body>
-<header id="bar" class="top"></header>
-<main id="view"></main>
-<nav id="tabs" class="tabs hidden"></nav>
-<div id="sheet"></div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<canvas id="confetti" aria-hidden="true"></canvas>
-<script src="app.js"></script>
-<script src="worker.js"></script>
-</body>
+<body></body>
 </html>
