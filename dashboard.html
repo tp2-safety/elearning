@@ -1,195 +1,540 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard Latihan</title>
-<link rel="stylesheet" href="app.css">
-</head>
-<body>
-<main class="wide">
-  <section class="card" id="pinCard" style="max-width:420px;margin:24px auto">
-    <h2 id="pinTitle"></h2>
-    <form id="pinForm">
-      <label for="pin" id="pinLabel"></label>
-      <input type="password" id="pin" inputmode="numeric" autocomplete="off">
-      <div style="height:10px"></div>
-      <button class="btn block" id="pinBtn" type="submit"></button>
-    </form>
-    <div id="pinErr"></div>
-  </section>
+/* Safety E-Learning v3.1 - shared code (worker app and supervisor dashboard) */
 
-  <div id="dash" class="hidden">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-      <div style="flex:1;min-width:200px">
-        <h1 id="dTitle"></h1>
-        <div class="muted" id="dSub"></div>
-      </div>
-      <button class="btn light" id="refreshBtn"></button>
-      <button class="btn light" id="logoutBtn"></button>
-    </div>
-
-    <div class="stats" id="stats"></div>
-
-    <section class="card">
-      <h2 id="matrixTitle"></h2>
-      <div class="tbl-wrap" id="matrix"></div>
-    </section>
-
-    <section class="card">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-        <h2 id="listTitle" style="flex:1;margin:0"></h2>
-        <button class="btn light" id="csvBtn"></button>
-      </div>
-      <div class="filters">
-        <select id="fSection"></select>
-        <select id="fModule"></select>
-        <select id="fStatus"></select>
-      </div>
-      <div class="tbl-wrap" id="list"></div>
-    </section>
-  </div>
-</main>
-
-<script src="app.js"></script>
-<script>
-renderHeader(t('dashTitle'), 'index.html');
-$('#pinTitle').textContent = t('dashTitle');
-$('#pinLabel').textContent = t('pin');
-$('#pinBtn').textContent = t('open');
-$('#dTitle').textContent = t('dashTitle');
-$('#refreshBtn').textContent = t('refresh');
-$('#logoutBtn').textContent = t('logout');
-$('#matrixTitle').textContent = t('bySection');
-$('#listTitle').textContent = t('list');
-$('#csvBtn').textContent = t('export');
-
-const STATUS_LABEL = {
-  'Done':        { bm: 'Selesai',      en: 'Done',        cls: 'good' },
-  'Due soon':    { bm: 'Hampir tamat', en: 'Due soon',    cls: 'warn' },
-  'Overdue':     { bm: 'Lewat',        en: 'Overdue',     cls: 'bad'  },
-  'Not passed':  { bm: 'Belum lulus',  en: 'Not passed',  cls: 'bad'  },
-  'Not started': { bm: 'Belum mula',   en: 'Not started', cls: 'none' }
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbxWoSbLkKvljy9TO_yDyM-1Wa8uXq4y-COcu2OwG1INc341J7mAG9HtPUz7cbOval2V/exec',
+  APP_NAME: 'Safety E-Learning',
+  SITE_NAME: 'TP2',
+  COMPANY: 'Faber-Castell',
+  LOGO: 'media/logo-white.png',      // for dark backgrounds (header, login, certificate band)
+  LOGO_DARK: 'media/logo-green.png', // for white backgrounds (intro, certificate card)
+  VERSION: '3.1'
 };
-const isComplete = s => s === 'Done' || s === 'Due soon';
-function statusChip(s) {
-  const x = STATUS_LABEL[s] || { bm: s, en: s, cls: 'none' };
-  return `<span class="chip ${x.cls}">${esc(pick(x.bm, x.en))}</span>`;
-}
 
-let data = null;
-
-function getPin() { try { return sessionStorage.getItem('pin'); } catch (e) { return null; } }
-function setPin(p) { try { p ? sessionStorage.setItem('pin', p) : sessionStorage.removeItem('pin'); } catch (e) {} }
-
-async function load(pin) {
-  $('#pinErr').innerHTML = '<div class="spinner"></div>';
-  try {
-    data = await apiGet('getDashboard', { pin });
-    setPin(pin);
-    $('#pinCard').classList.add('hidden');
-    $('#dash').classList.remove('hidden');
-    $('#pinErr').innerHTML = '';
-    render();
-  } catch (err) {
-    setPin(null);
-    $('#pinCard').classList.remove('hidden');
-    $('#dash').classList.add('hidden');
-    const msg = /PIN/i.test(err.message) ? t('wrongPin') : `${t('error')}: ${err.message}`;
-    $('#pinErr').innerHTML = `<div class="msg err">${esc(msg)}</div>`;
+/* ---------- Language ---------- */
+const I18N = {
+  bm: {
+    appTitle: 'E-Learning Keselamatan',
+    appSub: 'Belajar, jawab kuiz, keputusan direkod',
+    tagline: 'Latihan keselamatan dalam genggaman anda',
+    staffId: 'No. Pekerja',
+    idPlaceholder: 'Contoh: 100234',
+    login: 'Log masuk',
+    loggingIn: 'Menyemak...',
+    logout: 'Keluar',
+    welcome: 'Selamat datang',
+    modulesDone: 'modul selesai',
+    allDone: 'Tahniah! Semua modul anda telah selesai.',
+    keepGoing: 'Teruskan! {n} modul lagi.',
+    toDo: 'Perlu diselesaikan',
+    completed: 'Selesai',
+    nothingToDo: 'Tiada modul tertunggak. Syabas!',
+    noModules: 'Tiada modul untuk seksyen anda buat masa ini.',
+    home: 'Utama',
+    records: 'Rekod Saya',
+    recordsTitle: 'Rekod latihan saya',
+    recordsEmpty: 'Belum ada rekod. Mulakan modul pertama anda.',
+    attempts: 'cubaan',
+    passedCount: 'lulus',
+    min: 'min',
+    questions: 'soalan',
+    passMark: 'Lulus',
+    passed: 'Lulus',
+    notTaken: 'Belum diambil',
+    failedLast: 'Belum lulus',
+    dueSoonChip: 'Ulang sebelum',
+    overdueChip: 'Perlu ulang',
+    newChip: 'Baru',
+    catBasic: 'Asas Keselamatan',
+    catSection: 'SWI Seksyen',
+    start: 'Mula',
+    continueBtn: 'Teruskan',
+    redo: 'Ulang',
+    back: 'Kembali',
+    stepStudy: 'Belajar',
+    stepQuiz: 'Kuiz',
+    stepResult: 'Keputusan',
+    page: 'Bahagian',
+    prev: 'Sebelum',
+    next: 'Seterusnya',
+    startQuiz: 'Mula kuiz',
+    watchToEnd: 'Tonton video hingga habis untuk teruskan.',
+    watched: 'Video selesai ditonton.',
+    noSkip: 'Video tidak boleh dilangkau ke hadapan.',
+    openPdf: 'Buka PDF',
+    readPdf: 'Buka dan baca dokumen untuk teruskan.',
+    openLink: 'Buka bahan',
+    noMaterial: 'Tiada bahan untuk modul ini. Anda boleh terus ke kuiz.',
+    question: 'Soalan',
+    of: 'daripada',
+    submit: 'Hantar jawapan',
+    sending: 'Menghantar...',
+    score: 'Markah',
+    correctOf: '{c} betul daripada {n}',
+    resultPass: 'LULUS',
+    resultFail: 'BELUM LULUS',
+    passMsg: 'Tahniah! Keputusan anda telah direkod.',
+    failMsg: 'Markah lulus ialah {p}%. Ulang kaji bahan dan cuba lagi.',
+    review: 'Semakan jawapan salah',
+    yourAnswer: 'Jawapan anda',
+    correctAnswer: 'Jawapan betul',
+    retry: 'Ulang kaji dan cuba lagi',
+    toHome: 'Ke halaman utama',
+    cert: 'Sijil Tamat Latihan',
+    certIntro: 'Dengan ini disahkan bahawa',
+    certBody: 'telah berjaya menamatkan modul',
+    certNote: 'Tangkap skrin ini sebagai bukti.',
+    name: 'Nama',
+    section: 'Seksyen',
+    module: 'Modul',
+    date: 'Tarikh',
+    attempt: 'Cubaan',
+    offlineSaved: 'Tiada talian. Jawapan disimpan dalam telefon dan akan dihantar secara automatik bila talian kembali.',
+    queueSent: 'Jawapan tertangguh telah dihantar.',
+    queueWaiting: 'jawapan menunggu untuk dihantar.',
+    error: 'Ralat',
+    tryAgain: 'Cuba lagi',
+    ID_NOT_FOUND: 'No. Pekerja tidak berdaftar atau tidak aktif.',
+    MODULE_NOT_FOUND: 'Modul tidak dijumpai atau belum dibuka.',
+    greetMorning: 'Selamat pagi',
+    greetNoon: 'Selamat tengah hari',
+    greetAfternoon: 'Selamat petang',
+    greetEvening: 'Selamat malam',
+    ob1T: 'Tonton dan belajar',
+    ob1D: 'Video pendek dan perkara penting tentang keselamatan di tempat kerja anda.',
+    ob2T: 'Jawab kuiz',
+    ob2D: 'Lihat jawapan betul serta-merta selepas setiap soalan.',
+    ob3T: 'Kumpul lencana',
+    ob3D: 'Lulus modul untuk dapat sijil, mata dan lencana. Bantu seksyen anda ke tempat pertama!',
+    skip: 'Langkau',
+    getStarted: 'Mula sekarang',
+    check: 'Semak',
+    isThisYou: 'Adakah ini anda?',
+    yesMe: 'Ya, ini saya',
+    notMe: 'Bukan saya',
+    navModules: 'Modul',
+    navAwards: 'Pencapaian',
+    navProfile: 'Profil',
+    nextForYou: 'Seterusnya untuk anda',
+    allDoneTitle: 'Semua modul selesai!',
+    allDoneSub: 'Anda telah lengkapkan semua latihan. Modul baharu akan muncul setiap bulan.',
+    tipTitle: 'Tip keselamatan hari ini',
+    anotherTip: 'Tip lain',
+    sectionRank: 'Kedudukan seksyen anda',
+    rankOf: 'No. {r} daripada {n} seksyen',
+    seeAll: 'Lihat semua',
+    points: 'mata',
+    level: 'Tahap',
+    filterAll: 'Semua',
+    filterTodo: 'Perlu buat',
+    filterDone: 'Selesai',
+    whatYouLearn: 'Apa yang anda akan belajar',
+    morePoints: '+{n} lagi',
+    startLearning: 'Mula belajar',
+    learnAgain: 'Belajar semula',
+    viewCert: 'Lihat sijil',
+    lastResult: 'Keputusan terakhir',
+    keyPointsTitle: 'Perkara penting',
+    keyPointsHint: 'Tekan setiap kad bila anda faham.',
+    understood: 'Faham',
+    stepKey: 'Ingat',
+    correctFb: 'Betul!',
+    wrongFb: 'Kurang tepat',
+    theAnswerIs: 'Jawapan betul: {x}',
+    seeResult: 'Lihat keputusan',
+    checking: 'Menyemak...',
+    noConnection: 'Tiada talian. Sila cuba lagi.',
+    SESSION_EXPIRED: 'Sesi kuiz tamat. Sila mula semula.',
+    leaveQuiz: 'Keluar dari kuiz? Jawapan anda tidak akan direkod.',
+    pointsEarned: '+{n} mata',
+    newBadge: 'Lencana baharu!',
+    great: 'Hebat!',
+    saveCert: 'Simpan sijil',
+    myPoints: 'Mata saya',
+    nextLevel: '{n} mata lagi ke tahap {l}',
+    maxLevel: 'Tahap tertinggi dicapai!',
+    badgesTitle: 'Lencana',
+    sectionBoard: 'Kedudukan seksyen',
+    yourSection: 'Seksyen anda',
+    boardNote: 'Peratus modul selesai bagi setiap seksyen.',
+    howToUse: 'Cara guna',
+    language: 'Bahasa',
+    switchUser: 'Tukar pengguna',
+    version: 'Versi',
+    lv: ['Perantis', 'Peka', 'Pelindung', 'Wira', 'Juara'],
+    b_first: ['Langkah Pertama', 'Lulus modul pertama'],
+    b_perfect: ['Skor Sempurna', 'Dapat 100% dalam satu modul'],
+    b_oneshot: ['Sekali Cuba', 'Lulus modul pada cubaan pertama'],
+    b_three: ['Rajin Belajar', 'Lulus 3 modul'],
+    b_basic: ['Asas Lengkap', 'Selesai semua modul Asas Keselamatan'],
+    b_clear: ['Tiada Tertunggak', 'Semua modul anda selesai'],
+    // dashboard
+    dashTitle: 'Dashboard Latihan',
+    pinSection: 'Masukkan PIN seksyen',
+    open: 'Buka',
+    wrongPin: 'PIN salah',
+    refresh: 'Muat semula',
+    workers: 'Pekerja',
+    completion: 'Tamat',
+    overdue: 'Lewat',
+    notStarted: 'Belum mula',
+    bySection: 'Tamat ikut seksyen dan modul',
+    list: 'Senarai pekerja',
+    all: 'Semua',
+    status: 'Status',
+    lastPass: 'Lulus terakhir',
+    due: 'Tarikh ulang',
+    export: 'Muat turun CSV',
+    updated: 'Dikemas kini',
+    noRows: 'Tiada rekod.'
+  },
+  en: {
+    appTitle: 'Safety E-Learning',
+    appSub: 'Study, take the quiz, results recorded',
+    tagline: 'Safety training in your hands',
+    staffId: 'Staff ID',
+    idPlaceholder: 'Example: 100234',
+    login: 'Log in',
+    loggingIn: 'Checking...',
+    logout: 'Log out',
+    welcome: 'Welcome',
+    modulesDone: 'modules done',
+    allDone: 'Well done! All your modules are complete.',
+    keepGoing: 'Keep going! {n} more to go.',
+    toDo: 'To do',
+    completed: 'Completed',
+    nothingToDo: 'Nothing outstanding. Great job!',
+    noModules: 'No modules for your section yet.',
+    home: 'Home',
+    records: 'My Records',
+    recordsTitle: 'My training records',
+    recordsEmpty: 'No records yet. Start your first module.',
+    attempts: 'attempts',
+    passedCount: 'passed',
+    min: 'min',
+    questions: 'questions',
+    passMark: 'Pass',
+    passed: 'Passed',
+    notTaken: 'Not taken',
+    failedLast: 'Not passed yet',
+    dueSoonChip: 'Refresh before',
+    overdueChip: 'Refresher due',
+    newChip: 'New',
+    catBasic: 'Basic Safety',
+    catSection: 'Section SWI',
+    start: 'Start',
+    continueBtn: 'Continue',
+    redo: 'Redo',
+    back: 'Back',
+    stepStudy: 'Study',
+    stepQuiz: 'Quiz',
+    stepResult: 'Result',
+    page: 'Part',
+    prev: 'Previous',
+    next: 'Next',
+    startQuiz: 'Start quiz',
+    watchToEnd: 'Watch the video to the end to continue.',
+    watched: 'Video completed.',
+    noSkip: 'You cannot skip ahead in this video.',
+    openPdf: 'Open PDF',
+    readPdf: 'Open and read the document to continue.',
+    openLink: 'Open material',
+    noMaterial: 'No material for this module. You can go straight to the quiz.',
+    question: 'Question',
+    of: 'of',
+    submit: 'Submit answers',
+    sending: 'Sending...',
+    score: 'Score',
+    correctOf: '{c} correct out of {n}',
+    resultPass: 'PASSED',
+    resultFail: 'NOT PASSED',
+    passMsg: 'Well done! Your result has been recorded.',
+    failMsg: 'The pass mark is {p}%. Review the material and try again.',
+    review: 'Review of wrong answers',
+    yourAnswer: 'Your answer',
+    correctAnswer: 'Correct answer',
+    retry: 'Review and try again',
+    toHome: 'Back to home',
+    cert: 'Certificate of Completion',
+    certIntro: 'This is to certify that',
+    certBody: 'has successfully completed the module',
+    certNote: 'Take a screenshot as proof.',
+    name: 'Name',
+    section: 'Section',
+    module: 'Module',
+    date: 'Date',
+    attempt: 'Attempt',
+    offlineSaved: 'No connection. Your answers are saved on this phone and will be sent automatically when you are back online.',
+    queueSent: 'Pending answers have been sent.',
+    queueWaiting: 'answers waiting to be sent.',
+    error: 'Error',
+    tryAgain: 'Try again',
+    ID_NOT_FOUND: 'Staff ID not registered or not active.',
+    MODULE_NOT_FOUND: 'Module not found or not released yet.',
+    greetMorning: 'Good morning',
+    greetNoon: 'Good afternoon',
+    greetAfternoon: 'Good afternoon',
+    greetEvening: 'Good evening',
+    ob1T: 'Watch and learn',
+    ob1D: 'Short videos and key points about safety at your workplace.',
+    ob2T: 'Take the quiz',
+    ob2D: 'See the right answer straight after every question.',
+    ob3T: 'Collect badges',
+    ob3D: 'Pass modules to earn certificates, points and badges. Help your section reach number one!',
+    skip: 'Skip',
+    getStarted: 'Get started',
+    check: 'Check',
+    isThisYou: 'Is this you?',
+    yesMe: 'Yes, this is me',
+    notMe: 'Not me',
+    navModules: 'Modules',
+    navAwards: 'Awards',
+    navProfile: 'Profile',
+    nextForYou: 'Next for you',
+    allDoneTitle: 'All modules done!',
+    allDoneSub: 'You have completed all your training. New modules appear every month.',
+    tipTitle: 'Safety tip of the day',
+    anotherTip: 'Another tip',
+    sectionRank: 'Your section ranking',
+    rankOf: 'No. {r} of {n} sections',
+    seeAll: 'See all',
+    points: 'points',
+    level: 'Level',
+    filterAll: 'All',
+    filterTodo: 'To do',
+    filterDone: 'Done',
+    whatYouLearn: 'What you will learn',
+    morePoints: '+{n} more',
+    startLearning: 'Start learning',
+    learnAgain: 'Learn again',
+    viewCert: 'View certificate',
+    lastResult: 'Last result',
+    keyPointsTitle: 'Key points',
+    keyPointsHint: 'Tap each card once you understand it.',
+    understood: 'Got it',
+    stepKey: 'Remember',
+    correctFb: 'Correct!',
+    wrongFb: 'Not quite',
+    theAnswerIs: 'Correct answer: {x}',
+    seeResult: 'See result',
+    checking: 'Checking...',
+    noConnection: 'No connection. Please try again.',
+    SESSION_EXPIRED: 'Quiz session ended. Please start again.',
+    leaveQuiz: 'Leave the quiz? Your answers will not be recorded.',
+    pointsEarned: '+{n} points',
+    newBadge: 'New badge!',
+    great: 'Great!',
+    saveCert: 'Save certificate',
+    myPoints: 'My points',
+    nextLevel: '{n} more points to {l}',
+    maxLevel: 'Top level reached!',
+    badgesTitle: 'Badges',
+    sectionBoard: 'Section ranking',
+    yourSection: 'Your section',
+    boardNote: 'Percentage of modules completed in each section.',
+    howToUse: 'How to use',
+    language: 'Language',
+    switchUser: 'Switch user',
+    version: 'Version',
+    lv: ['Apprentice', 'Aware', 'Protector', 'Hero', 'Champion'],
+    b_first: ['First Step', 'Pass your first module'],
+    b_perfect: ['Perfect Score', 'Score 100% in a module'],
+    b_oneshot: ['First Try', 'Pass a module on the first attempt'],
+    b_three: ['Keen Learner', 'Pass 3 modules'],
+    b_basic: ['Basics Complete', 'Finish all Basic Safety modules'],
+    b_clear: ['All Clear', 'All your modules are done'],
+    dashTitle: 'Training Dashboard',
+    pinSection: 'Enter section PIN',
+    open: 'Open',
+    wrongPin: 'Wrong PIN',
+    refresh: 'Refresh',
+    workers: 'Workers',
+    completion: 'Completed',
+    overdue: 'Overdue',
+    notStarted: 'Not started',
+    bySection: 'Completion by section and module',
+    list: 'Worker list',
+    all: 'All',
+    status: 'Status',
+    lastPass: 'Last pass',
+    due: 'Refresher due',
+    export: 'Download CSV',
+    updated: 'Updated',
+    noRows: 'No records.'
   }
+};
+
+function store(key, value) {
+  try {
+    if (value === undefined) return JSON.parse(localStorage.getItem(key));
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) { return null; }
+}
+function lang() { return store('lang') || 'bm'; }
+function t(key, vars) {
+  let s = (I18N[lang()] || I18N.bm)[key];
+  if (s === undefined) s = I18N.bm[key];
+  if (s === undefined) s = key;
+  if (vars && typeof s === 'string') Object.keys(vars).forEach(k => { s = s.replace('{' + k + '}', vars[k]); });
+  return s;
+}
+function pick(bm, en) { return lang() === 'en' ? (en || bm) : (bm || en); }
+
+/* ---------- Daily safety tips (edit freely: [BM, EN]) ---------- */
+const TIPS = [
+  ['Pegang susur tangan setiap kali menggunakan tangga.', 'Always hold the handrail on the stairs.'],
+  ['Laporkan tindakan dan keadaan tidak selamat (UAUC) dengan segera.', 'Report unsafe acts and conditions (UAUC) right away.'],
+  ['Pakai PPE yang betul untuk tugas anda, setiap masa.', 'Wear the right PPE for your task, every time.'],
+  ['Jangan halang laluan kecemasan dan pintu keluar.', 'Never block emergency routes and exits.'],
+  ['Kenali titik berkumpul anda sebelum kecemasan berlaku.', 'Know your assembly point before an emergency happens.'],
+  ['Baca label dan SDS sebelum menggunakan bahan kimia.', 'Read the label and SDS before using a chemical.'],
+  ['Angkat dengan kaki, bukan belakang. Minta bantuan untuk beban berat.', 'Lift with your legs, not your back. Ask for help with heavy loads.'],
+  ['Jangan tanggalkan atau pintas pengadang mesin.', 'Never remove or bypass machine guards.'],
+  ['Pastikan kawasan kerja bersih dan tersusun.', 'Keep your work area clean and tidy.'],
+  ['Simpan telefon semasa berjalan di kawasan pengeluaran.', 'Put your phone away when walking on the production floor.'],
+  ['Berhenti dan tanya jika anda tidak pasti cara yang selamat.', 'Stop and ask if you are unsure of the safe way.'],
+  ['Ikut laluan pejalan kaki dan beri laluan kepada forklift.', 'Use pedestrian walkways and give way to forklifts.']
+];
+
+/* ---------- Helpers ---------- */
+function $(sel) { return document.querySelector(sel); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmtDate(d) {
+  if (!d) return '-';
+  const x = new Date(d);
+  if (isNaN(x)) return '-';
+  return String(x.getDate()).padStart(2, '0') + '/' + String(x.getMonth() + 1).padStart(2, '0') + '/' + x.getFullYear();
+}
+function fmtTime(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+}
+function uid() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function initials(n) { return String(n || '?').trim().split(/\s+/).slice(0, 2).map(s => s[0]).join('').toUpperCase(); }
+
+/* ---------- Material helpers ---------- */
+function ytId(url) {
+  const m = String(url).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+function driveId(url) {
+  const m = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]{20,})/);
+  return m ? m[1] : null;
+}
+function isVideoFile(url) { return /\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(url); }
+function imageSrc(url) {
+  const d = driveId(url);
+  return d ? `https://drive.google.com/thumbnail?id=${d}&sz=w1600` : url;
+}
+/* Card picture: Thumbnail column, else the YouTube cover, else none */
+function moduleThumb(m) {
+  if (m.thumbnail) return imageSrc(m.thumbnail);
+  for (const l of (m.links || [])) {
+    const y = ytId(l);
+    if (y) return `https://img.youtube.com/vi/${y}/hqdefault.jpg`;
+    if (/\.(jpe?g|png|webp)(\?|$)/i.test(l)) return imageSrc(l);
+  }
+  return '';
+}
+function isNew(m) {
+  if (!m.releaseDate) return false;
+  const d = new Date(m.releaseDate);
+  return !isNaN(d) && (Date.now() - d.getTime()) < 14 * 864e5;
 }
 
-function modTitle(id) {
-  const m = data.modules.find(x => x.id === id);
-  return m ? pick(m.titleBM, m.titleEN) : id;
+/* ---------- Header ---------- */
+function renderHeader(title, backHref, opts) {
+  opts = opts || {};
+  const old = document.querySelector('header.top');
+  if (old) old.remove();
+  const h = document.createElement('header');
+  h.className = 'top';
+  h.innerHTML =
+    (backHref ? `<a class="back" href="${backHref}" aria-label="${t('back')}">&#8592;</a>` : '') +
+    `<img class="logo" src="${CONFIG.LOGO}" alt="${esc(CONFIG.COMPANY)}" onerror="this.remove()">` +
+    `<div class="title">${esc(title)}</div>` +
+    `<div class="lang"><button data-l="bm" class="${lang() === 'bm' ? 'on' : ''}">BM</button>` +
+    `<button data-l="en" class="${lang() === 'en' ? 'on' : ''}">EN</button></div>` +
+    (opts.logout ? `<button class="icon-btn" id="logoutBtn" aria-label="${t('logout')}" title="${t('logout')}">${logoutIcon()}</button>` : '');
+  h.querySelectorAll('.lang button').forEach(b => b.onclick = () => { store('lang', b.dataset.l); location.reload(); });
+  document.body.prepend(h);
+  if (opts.logout) h.querySelector('#logoutBtn').onclick = opts.logout;
+}
+function shieldIcon(s) {
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg>`;
+}
+function logoutIcon() {
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>`;
+}
+/* SVG progress ring */
+function ring(pct, size, stroke, color, label, sub) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(label)} ${esc(sub || '')}">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="${stroke}"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${size / 2} ${size / 2})" class="ring-arc"/>
+    <text x="50%" y="${sub ? '46%' : '50%'}" text-anchor="middle" dominant-baseline="central" class="ring-label">${esc(label)}</text>
+    ${sub ? `<text x="50%" y="66%" text-anchor="middle" dominant-baseline="central" class="ring-sub">${esc(sub)}</text>` : ''}
+  </svg>`;
 }
 
-function render() {
-  const rows = data.status;
-  $('#dSub').textContent = `${t('section')}: ${data.scope} · ${t('updated')} ${fmtDate(data.generated)} ${new Date(data.generated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-
-  // headline numbers
-  const workers = new Set(rows.map(r => r.staffId)).size;
-  const done = rows.filter(r => isComplete(r.status)).length;
-  const pct = rows.length ? Math.round(done / rows.length * 100) : 0;
-  const overdue = rows.filter(r => r.status === 'Overdue').length;
-  const notStarted = rows.filter(r => r.status === 'Not started' || r.status === 'Not passed').length;
-  $('#stats').innerHTML = [
-    [workers, t('workers')], [pct + '%', t('completion')], [overdue, t('overdue')], [notStarted, t('notStarted')]
-  ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
-
-  // section x module matrix
-  const sections = [...new Set(rows.map(r => String(r.section)))].sort();
-  const mods = data.modules.map(m => m.id).filter(id => rows.some(r => r.moduleId === id));
-  const cell = (sec, mid) => {
-    const rs = rows.filter(r => String(r.section) === sec && r.moduleId === mid);
-    if (!rs.length) return '<td class="muted">-</td>';
-    const d = rs.filter(r => isComplete(r.status)).length;
-    const p = Math.round(d / rs.length * 100);
-    const color = p === 100 ? 'var(--good)' : p >= 50 ? 'var(--warn)' : 'var(--bad)';
-    return `<td><div class="bar"><div class="track"><div class="fill" style="width:${p}%;background:${color}"></div></div><span>${d}/${rs.length}</span></div></td>`;
-  };
-  $('#matrix').innerHTML = sections.length ? `<table class="tbl">
-      <thead><tr><th>${t('section')}</th>${mods.map(id => `<th>${esc(modTitle(id))}</th>`).join('')}</tr></thead>
-      <tbody>${sections.map(s => `<tr><td><b>${esc(s)}</b></td>${mods.map(id => cell(s, id)).join('')}</tr>`).join('')}</tbody>
-    </table>` : `<p class="muted">${t('noRows')}</p>`;
-
-  // filters (keep current choices)
-  const keep = { s: $('#fSection').value, m: $('#fModule').value, st: $('#fStatus').value || 'todo' };
-  $('#fSection').innerHTML = `<option value="">${t('section')}: ${t('all')}</option>` +
-    sections.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-  $('#fModule').innerHTML = `<option value="">${t('module')}: ${t('all')}</option>` +
-    mods.map(id => `<option value="${esc(id)}">${esc(modTitle(id))}</option>`).join('');
-  $('#fStatus').innerHTML =
-    `<option value="todo">${t('status')}: ${pick('Perlu tindakan', 'Needs action')}</option>
-     <option value="">${t('status')}: ${t('all')}</option>` +
-    Object.keys(STATUS_LABEL).map(s => `<option value="${s}">${esc(pick(STATUS_LABEL[s].bm, STATUS_LABEL[s].en))}</option>`).join('');
-  $('#fSection').value = keep.s; $('#fModule').value = keep.m; $('#fStatus').value = keep.st;
-  renderList();
+/* ---------- API ---------- */
+class ApiError extends Error {
+  constructor(code) { super(I18N.bm[code] ? t(code) : code); this.code = code; }
 }
 
-function filtered() {
-  const s = $('#fSection').value, m = $('#fModule').value, st = $('#fStatus').value;
-  const order = { 'Overdue': 0, 'Not passed': 1, 'Not started': 2, 'Due soon': 3, 'Done': 4 };
-  return data.status.filter(r =>
-      (!s || String(r.section) === s) &&
-      (!m || r.moduleId === m) &&
-      (st === '' || (st === 'todo' ? !isComplete(r.status) || r.status === 'Due soon' : r.status === st)))
-    .sort((a, b) => (order[a.status] - order[b.status]) || String(a.section).localeCompare(String(b.section)) || String(a.name).localeCompare(String(b.name)));
+async function apiGet(action, params) {
+  const u = new URL(CONFIG.API_URL);
+  u.searchParams.set('action', action);
+  Object.keys(params || {}).forEach(k => u.searchParams.set(k, params[k]));
+  const r = await fetch(u.toString());
+  const j = await r.json();
+  if (!j.ok) throw new ApiError(j.error || 'Error');
+  return j;
 }
 
-function renderList() {
-  const rows = filtered();
-  $('#list').innerHTML = rows.length ? `<table class="tbl">
-      <thead><tr><th>${t('name')}</th><th>${t('staffId')}</th><th>${t('section')}</th><th>${t('module')}</th><th>${t('status')}</th><th>${t('lastPass')}</th><th>${t('due')}</th></tr></thead>
-      <tbody>${rows.map(r => `<tr>
-        <td>${esc(r.name)}</td><td>${esc(r.staffId)}</td><td>${esc(r.section)}</td>
-        <td>${esc(modTitle(r.moduleId))}</td><td>${statusChip(r.status)}</td>
-        <td>${fmtDate(r.lastPass)}</td><td>${fmtDate(r.due)}</td></tr>`).join('')}</tbody>
-    </table>` : `<p class="muted">${t('noRows')}</p>`;
+async function apiPost(body) {
+  // no Content-Type header = text/plain, which Apps Script accepts without a CORS preflight
+  const r = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok) throw new ApiError(j.error || 'Error');
+  return j;
 }
 
-function exportCsv() {
-  const rows = filtered();
-  const head = ['StaffID', 'Name', 'Section', 'ModuleID', 'Module', 'Status', 'LastPass', 'Due'];
-  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const lines = [head.join(',')].concat(rows.map(r =>
-    [r.staffId, r.name, r.section, r.moduleId, modTitle(r.moduleId), r.status, fmtDate(r.lastPass), fmtDate(r.due)].map(q).join(',')));
-  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `elearning-status-${new Date().toISOString().slice(0, 10)}.csv`;
-  a.click();
+/* ---------- Session (worker), offline queue ---------- */
+function getWorker() { return store('worker'); }
+function authBody(extra) {
+  const w = getWorker() || {};
+  return Object.assign({ staffId: w.staffId }, extra || {});
+}
+function isAuthError(e) { return e && e.code === 'ID_NOT_FOUND'; }
+function signOut() { store('worker', null); location.href = 'index.html'; }
+
+function queueAttempt(body) {
+  const q = store('queue') || [];
+  q.push(body);
+  store('queue', q);
 }
 
-$('#pinForm').onsubmit = e => { e.preventDefault(); const p = $('#pin').value.trim(); if (p) load(p); };
-$('#refreshBtn').onclick = () => load(getPin());
-$('#logoutBtn').onclick = () => { setPin(null); location.reload(); };
-$('#csvBtn').onclick = exportCsv;
-['#fSection', '#fModule', '#fStatus'].forEach(s => $(s).onchange = renderList);
-
-if (getPin()) load(getPin());
-</script>
-</body>
-</html>
+async function flushQueue() {
+  const q = store('queue') || [];
+  if (!q.length) return { sent: 0, left: 0 };
+  const left = [];
+  let sent = 0;
+  for (const item of q) {
+    try { await apiPost(item); sent++; }
+    catch (e) { if (!(e instanceof ApiError)) left.push(item); } // network problem: keep for later
+  }
+  store('queue', left);
+  return { sent, left: left.length };
+}
