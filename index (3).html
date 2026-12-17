@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D3D2E">
+<title>Safety E-Learning · Faber-Castell Malaysia</title>
+<meta name="description" content="Latihan keselamatan untuk pekerja Faber-Castell Malaysia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;
+--brand:#1D3D2E;--brand-2:#2D5B43;--brand-3:#3F7457;--brand-soft:#E6EFE9;
+--gold:#C9A646;--gold-soft:#F7EFDA;--gold-ink:#76591A;
+--bg:#F3F4F2;--surface:#FFFFFF;--surface-2:#F1F3F0;--line:#E3E7E3;--line-2:#D2D9D4;
+--text:#16201A;--text-2:#56625A;--text-3:#88928C;
+--ok:#1E7A4C;--ok-soft:#E3F1E8;--err:#B3261E;--err-soft:#FBE8E6;
+--r:14px;--r-lg:20px;
+--sh-1:0 1px 2px rgba(16,28,21,.05);
+--sh-2:0 1px 3px rgba(16,28,21,.05),0 10px 28px rgba(16,28,21,.08);
+--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;font-feature-settings:'cv11','ss01'}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;margin:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+svg{display:block;flex-shrink:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}.small{font-size:14px}.tiny{font-size:12.5px;color:var(--text-3)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+
+/* shell */
+.shell{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;background:var(--bg)}
+.shell.wide{max-width:1040px}
+@media (min-width:600px){body{background:#E8EBE7}.shell{box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(16,28,21,.08)}}
+.enter .wrap,.enter .mp-body,.enter .pane-in{animation:rise .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* brand band */
+.band{position:relative;background:var(--brand);color:#fff;padding:0 20px 76px;overflow:hidden}
+.band::after,.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 100% 0%,rgba(255,255,255,.09),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 18px)}
+.band>*,.hero>*{position:relative;z-index:1}
+.abar{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:24px;width:auto;filter:brightness(0) invert(1)}
+.brand .sep{width:1px;height:20px;background:rgba(255,255,255,.3)}
+.brand .appn{font-weight:600;font-size:14px;white-space:nowrap}
+.demo{font-size:10px;font-weight:600;letter-spacing:.12em;color:#E6CD84;border:1px solid rgba(201,166,70,.65);border-radius:4px;padding:2px 6px}
+.band-t{padding-top:16px}
+.band-t h1{font-size:25px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.band-t p{margin-top:4px;font-size:14px;color:rgba(255,255,255,.72)}
+.band-t .hi{font-size:14px;color:rgba(255,255,255,.72);margin-bottom:2px}
+.greet{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pf{display:flex;align-items:center;gap:14px}
+.avbtn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.13);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.22);flex-shrink:0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;flex-shrink:0}
+.av.lg{width:56px;height:56px;font-size:19px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.av.xl{width:84px;height:84px;font-size:28px}
+.av.sm{width:40px;height:40px;font-size:14px}
+
+/* content */
+.wrap{padding:0 16px calc(108px + var(--sb));display:flex;flex-direction:column;gap:14px;margin-top:-56px;position:relative;z-index:2}
+.card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:18px;display:block;width:100%;text-align:left}
+.card.plain{box-shadow:var(--sh-1);border:1px solid var(--line)}
+button.card:active,.mini:active{transform:scale(.99)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 4px -2px}
+.sec-h h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.link{color:var(--brand-2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:2px}
+
+/* buttons */
+.btn{height:52px;width:100%;border-radius:var(--r);background:var(--brand);color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;transition:transform .08s,background .15s,opacity .15s;white-space:nowrap}
+.btn:active{transform:scale(.985)}
+.btn:disabled{background:#C8CEC9;cursor:not-allowed;transform:none}
+.btn.sec{background:var(--surface);color:var(--brand);border:1px solid var(--line-2)}
+.btn.tonal{background:var(--brand-soft);color:var(--brand)}
+.btn.danger{background:var(--err)}
+.btn.sm{height:44px;font-size:15px}
+.row2{display:flex;gap:10px}.row2>*{flex:1}
+.chipbtn{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;color:var(--text);white-space:nowrap}
+.chipbtn[aria-pressed=true]{background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.iconbtn:active{background:var(--surface-2)}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;line-height:1}
+.b-ok{background:var(--ok-soft);color:var(--ok)}.b-err{background:var(--err-soft);color:var(--err)}.b-gold{background:var(--gold-soft);color:var(--gold-ink)}.b-mute{background:var(--surface-2);color:var(--text-2)}.b-brand{background:var(--brand-soft);color:var(--brand)}
+.badge.dark{background:rgba(10,20,14,.38);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* ring + bars */
+.ring{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ring svg{position:absolute;inset:0}
+.ring b{position:relative;font-weight:600;font-size:17px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pbar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:3px;background:var(--brand-3)}
+
+/* home */
+.prog-card{display:flex;align-items:center;gap:16px}
+.prog-card .t,.status-card .t{flex:1;display:flex;flex-direction:column;gap:3px}
+.prog-card .t b,.status-card .t b{font-size:17px;font-weight:600;line-height:1.3}
+.prog-card .t .r{display:flex;gap:8px;align-items:center;margin-top:3px}
+.prog-card .chev{color:var(--text-3)}
+.status-card{display:flex;align-items:center;gap:16px}
+.task{padding:0;overflow:hidden}
+.cover{position:relative;height:156px;background:linear-gradient(135deg,var(--c1,#1D3D2E),var(--c2,#2D5B43));background-size:cover;background-position:center;color:#fff;overflow:hidden}
+.cover.pl::before{content:'';position:absolute;inset:0;background:radial-gradient(90% 120% at 100% 100%,rgba(255,255,255,.13),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 16px)}
+.cover .cv-ic{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.94)}
+.cover .cv-tag{position:absolute;left:14px;top:14px}
+.cover .cv-code{position:absolute;left:16px;bottom:14px;font-size:12px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.85)}
+.cover .cv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.96);color:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.cover .cv-play svg{margin-left:3px}
+.task .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.task .ttl{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.steps{display:flex;align-items:center;gap:8px;color:var(--text-2);font-size:14px}
+.steps span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.steps i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps .ln{flex:1;height:1px;background:var(--line)}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface-2);color:var(--text-2);font-size:14px;line-height:1.45}
+.note svg{margin-top:1px}
+.note.ok{background:var(--ok-soft);color:var(--ok)}.note.gold{background:var(--gold-soft);color:var(--gold-ink)}
+.hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.mini{flex:0 0 196px;scroll-snap-align:start;background:var(--surface);border-radius:16px;box-shadow:var(--sh-1);border:1px solid var(--line);overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.mini .cover{height:92px}
+.mini .cover .cv-ic{width:52px;height:52px;right:12px}
+.mini .cover .cv-play{width:40px;height:40px}
+.mini .mb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.mini .mb b{font-size:14.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.tip{display:flex;gap:14px;align-items:flex-start}
+.tip .ti,.medal{width:40px;height:40px;border-radius:12px;background:var(--gold-soft);color:var(--gold-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tip .tt{display:flex;flex-direction:column;gap:4px}
+.tip .tt b{font-weight:500;font-size:15px;line-height:1.5}
+.done-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:28px 20px}
+.done-card .medal{width:64px;height:64px;border-radius:50%}
+.done-card h2{font-size:20px;font-weight:600}
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--text-3);padding:26px 20px}
+.empty b{color:var(--text);font-weight:600}
+
+/* learn */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface);border-radius:16px;box-shadow:var(--sh-2)}
+.tabs button{height:54px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--text-2);font-size:15px;font-weight:600}
+.tabs button span{font-size:12px;font-weight:400;color:var(--text-3)}
+.tabs button.on{background:var(--brand);color:#fff}
+.tabs button.on span{color:rgba(255,255,255,.75)}
+.chap{display:flex;flex-direction:column;gap:10px;padding:6px 4px 0}
+.chap-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.chap-h h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-top:2px}
+.list{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);border:1px solid var(--line);overflow:hidden}
+.mrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;text-align:left;background:var(--surface);position:relative}
+.mrow+.mrow::before{content:'';position:absolute;left:78px;right:0;top:0;height:1px;background:var(--line)}
+button.mrow:active{background:var(--surface-2)}
+.mrow .mt{flex:1;display:flex;flex-direction:column;gap:5px}
+.mrow .mt b{font-weight:500;font-size:15.5px;line-height:1.35}
+.mrow .ms{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3);flex-wrap:wrap}
+.mrow .chev{color:var(--text-3)}
+.mrow.lock .mt b{color:var(--text-2)}
+.mrow.next{background:linear-gradient(90deg,var(--brand-soft),var(--surface) 70%)}
+.mrow .go{height:34px;padding:0 14px;border-radius:999px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;flex-shrink:0}
+.thumb{position:relative;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--c1,#1D3D2E),var(--c2,#2D5B43));color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.thumb.lk{background:var(--surface-2);color:var(--text-3)}
+.thumb.gold{background:var(--gold-soft);color:var(--gold-ink)}
+.thumb.red{background:var(--err-soft);color:var(--err)}
+.thumb .ck{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center}
+.thumb .ck.x{background:var(--err)}
+
+/* stats */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);border:1px solid var(--line);overflow:hidden}
+.tiles>div{padding:16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0;display:flex;flex-direction:column;gap:2px}
+.tiles b{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.tiles span{font-size:13px;color:var(--text-2);line-height:1.35}
+@media (min-width:620px){.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chaps{display:flex;flex-direction:column;gap:16px}
+.cp{display:flex;flex-direction:column;gap:8px}
+.cp-h{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.cp-h b{font-weight:600}
+.rev{display:flex;flex-direction:column}
+.rv{padding:14px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.rv:first-child{border-top:0;padding-top:0}.rv:last-child{padding-bottom:0}
+.rv .q{font-weight:600;font-size:15px;line-height:1.45}
+.rv .a{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.rv .a svg{margin-top:2px}
+.rv .a.no{color:var(--err)}.rv .a.ok{color:var(--ok)}.rv .a.tip{color:var(--text)}
+.rv .a.tip svg{color:var(--gold-ink)}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(8px + var(--sb))}
+.nav .in{display:flex;max-width:480px;margin:0 auto}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:500;color:var(--text-2);padding:2px 0}
+.nav .pl{width:60px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.nav button.on{color:var(--brand);font-weight:600}
+.nav button.on .pl{background:var(--brand-soft)}
+
+/* login */
+.login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--brand)}
+.hero{position:relative;padding:22px 24px 44px;color:#fff;overflow:hidden}
+.hero img{height:28px;width:auto;filter:brightness(0) invert(1)}
+.hero .w1{font-size:15px;color:rgba(255,255,255,.72);margin-top:34px}
+.hero h1{margin-top:4px;font-size:32px;font-weight:600;letter-spacing:-.025em;line-height:1.12}
+.hero p{margin-top:10px;font-size:15px;color:rgba(255,255,255,.75);line-height:1.5;max-width:340px}
+.hero .back{color:#fff;margin:-8px 0 0 -10px}
+.hero .back:active{background:rgba(255,255,255,.12)}
+.pane{flex:1;background:var(--surface);border-radius:26px 26px 0 0;margin-top:-18px;position:relative;z-index:1}
+.pane-in{max-width:420px;margin:0 auto;padding:26px 20px calc(24px + var(--sb));display:flex;flex-direction:column;gap:16px}
+.ph2 h2{font-size:21px;font-weight:600;letter-spacing:-.015em}
+.ph2 p{margin-top:4px;font-size:15px}
+.slot{height:62px;border-radius:14px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;letter-spacing:.14em;font-variant-numeric:tabular-nums;transition:border-color .15s,box-shadow .15s}
+.slot span{font-size:16px;letter-spacing:0;font-weight:400;color:var(--text-3)}
+.slot.has{border-color:var(--brand-3);box-shadow:0 0 0 4px var(--brand-soft)}
+.pins{display:flex;justify-content:center;gap:16px;height:44px;align-items:center}
+.pins span{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-2);transition:background .15s}
+.pins span.f{background:var(--brand);border-color:var(--brand)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keys button{height:56px;border-radius:14px;background:var(--surface-2);font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;transition:background .1s}
+.keys button:active{background:var(--line)}
+.keys button.f{background:transparent;color:var(--text-2);font-size:16px;font-weight:500}
+.login-f{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:2px}
+.who{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 0 6px}
+.who .wn{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.25;margin-top:8px}
+
+/* module player */
+.mp{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--surface)}
+.mp-top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:4px 8px 10px}
+.mp-row{display:flex;align-items:center;gap:4px;min-height:52px}
+.mp-row .tt{flex:1;display:flex;flex-direction:column;line-height:1.3;padding-right:8px}
+.mp-row .tt small{font-size:12px;color:var(--text-3);font-weight:500}
+.mp-row .tt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 8px}
+.track span{height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden}
+.track span i{display:block;height:100%;background:var(--brand-3);transition:width .3s}
+.mp-body{flex:1;width:100%;max-width:480px;margin:0 auto;padding:20px 16px calc(112px + var(--sb));display:flex;flex-direction:column;gap:16px}
+.mp-body.pb-fb{padding-bottom:calc(300px + var(--sb))}
+.mp-foot{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 16px calc(12px + var(--sb))}
+.mp-foot .in{max-width:448px;margin:0 auto;display:flex;gap:10px}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:#0D1912;color:#fff;aspect-ratio:16/9;width:100%}
+.stage.story{aspect-ratio:4/5;max-height:440px;background:linear-gradient(160deg,#21452F,#132519)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.playbig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,16,11,.32)}
+.playbig span{width:68px;height:68px;border-radius:50%;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.playbig span svg{margin-left:3px}
+.prog{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.6));display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.vbar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}.vbar i{display:block;height:100%;background:#fff}
+.segs{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.segs span{height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}.segs i{display:block;height:100%;width:0;background:#fff}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:28px 26px 64px;text-align:center;animation:fade .45s ease}
+.scene .sic{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;animation:pop 3s ease-in-out infinite}
+.scene p{font-size:21px;line-height:1.38;font-weight:600;letter-spacing:-.01em}
+.verdict{position:absolute;left:14px;top:14px}
+@keyframes fade{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+@keyframes pop{50%{transform:scale(1.05)}}
+.vmeta h2{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.vmeta p{margin-top:4px;font-size:14px;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kcard{border-radius:20px;background:linear-gradient(165deg,#F2F7F3,#FFFFFF 70%);border:1px solid var(--line);padding:28px 24px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:22px;animation:slide .3s cubic-bezier(.2,.7,.2,1)}
+.kcard .kic{width:64px;height:64px;border-radius:18px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center}
+.kcard p{font-size:22px;line-height:1.42;font-weight:500;letter-spacing:-.01em}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots span{width:6px;height:6px;border-radius:3px;background:var(--line-2);transition:width .2s,background .2s}
+.dots span.on{width:22px;background:var(--brand-3)}.dots span.done{background:var(--brand-3)}
+.sit{display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--gold-soft)}
+.sit .si{width:32px;height:32px;border-radius:9px;background:#fff;color:var(--gold-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sit .eyebrow{color:var(--gold-ink)}
+.sit p{margin-top:2px;font-size:15.5px;line-height:1.5}
+.qq{font-size:21px;line-height:1.38;font-weight:600;letter-spacing:-.015em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface);text-align:left;font-size:16px;line-height:1.4;transition:border-color .15s,background .15s}
+.opt .k{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--text-2);flex-shrink:0;transition:all .15s}
+.opt .ot{flex:1}
+.opt.sel{border-color:var(--brand-3);background:var(--brand-soft)}
+.opt.sel .k{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}.opt.ok .tg{color:var(--ok)}
+.opt.no{border-color:var(--err);background:var(--err-soft)}.opt.no .k{background:var(--err);border-color:var(--err);color:#fff}.opt.no .tg{color:var(--err)}
+.opt.dim{opacity:.5}
+.mp-foot.fbk{border-top:0;padding-top:18px;box-shadow:0 -8px 30px rgba(16,28,21,.1)}
+.mp-foot.good{background:#EAF5EE}.mp-foot.bad{background:#FCEDEB}
+.fb{display:flex;flex-direction:column;gap:10px;max-width:448px;margin:0 auto;animation:up .28s cubic-bezier(.2,.7,.2,1)}
+.fb .fh{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600}
+.fb .fi{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.good .fh{color:var(--ok)}.good .fi{background:var(--ok)}.bad .fh{color:var(--err)}.bad .fi{background:var(--err)}
+.fb p{font-size:15px;line-height:1.5}
+.fb .corr{font-size:14.5px;color:var(--err)}
+.good .btn{background:var(--ok)}.bad .btn{background:var(--err)}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:6px 0 2px}
+.result .ring b{font-size:30px}
+.res{display:flex;flex-direction:column;align-items:center;gap:4px}
+.res h1{margin-top:6px;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.res.pass h1{color:var(--ok)}.res.fail h1{color:var(--err)}
+.res p{color:var(--text-2);font-size:15px;max-width:340px}
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface-2);border-radius:14px;width:100%}
+.statrow div{padding:12px 6px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.statrow div+div{border-left:1px solid var(--line)}
+.statrow b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.statrow span{font-size:12px;color:var(--text-2)}
+.ans{display:flex;gap:6px;justify-content:center}
+.ans span{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.cert{padding:0;overflow:hidden}
+.cert .ch{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cert .ch .t{display:flex;flex-direction:column;flex:1}
+.cert .ch b{font-weight:600;font-size:15px}
+.cert img.prev{display:block;width:100%;height:auto;background:var(--surface-2)}
+.cert .wait{aspect-ratio:4/5;background:var(--surface-2);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:var(--text-3);font-size:14px}
+.cert .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+
+/* sheets + toast */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(8,16,11,.45);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s}
+.sheet .panel{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--surface);border-radius:24px 24px 0 0;padding:8px 20px calc(20px + var(--sb));display:flex;flex-direction:column;gap:14px;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 2px;flex-shrink:0}
+.sheet h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.sheet .cert,.sheet .list{box-shadow:none}
+.sheet .cert{border:1px solid var(--line)}
+@keyframes sheetUp{from{transform:translateY(48px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}}
+@media (min-width:600px){.sheet{align-items:center}.sheet .panel{border-radius:24px}}
+.acc{display:flex;align-items:center;gap:14px}
+.acc b{display:block;font-size:17px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--sb));transform:translate(-50%,16px);background:#1B2620;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* manager */
+.note-d{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--text-2);line-height:1.45}
+.dhead{display:flex;flex-direction:column;gap:12px}
+.sel{display:flex;flex-direction:column;gap:6px}
+.sel>span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.sel select{height:48px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2356625A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;font:500 15px 'Inter',sans-serif;padding:0 40px 0 14px;color:var(--text);width:100%}
+.ch-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.ch-h h2{font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
+.cols>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cols b{font-size:13px;font-weight:600}
+.cb{width:100%;max-width:34px;height:120px;border-radius:8px;background:var(--surface-2);display:flex;align-items:flex-end;overflow:hidden}
+.cb i{display:block;width:100%;background:var(--brand-3);border-radius:6px 6px 0 0}
+.cb i.today{background:var(--gold)}
+.dl{font-size:12px;color:var(--text-3)}.dl.on{color:var(--text);font-weight:600}
+.feed,.wl{display:flex;flex-direction:column}
+.frow{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 0;border-top:1px solid var(--line)}
+.frow:first-child{border-top:0;padding-top:0}
+.fic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.frow .ft{flex:1;font-size:14.5px;line-height:1.45}
+.frow .ft b{font-weight:600}
+.frow .fs{display:block;font-size:12.5px;color:var(--text-3);margin-top:1px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;height:38px;border-radius:999px;border:1px solid var(--line-2);font-size:13.5px;font-weight:500;padding:0 12px;color:var(--text-2);white-space:nowrap}
+.seg button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.seg2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface-2);border-radius:12px}
+.seg2 button{height:56px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-2);line-height:1.2}
+.seg2 button b{font-size:17px;font-weight:600;color:var(--text)}
+.seg2 button span{font-size:11.5px}
+.seg2 button.on{background:var(--surface);box-shadow:0 1px 3px rgba(16,28,21,.12)}
+.wrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
+.wrow:first-child{border-top:0}
+.wrow .wt{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.wrow .wt b{font-weight:500;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.wrow .pbar{height:4px;margin-top:4px}
+.srch{display:flex;align-items:center;gap:8px;height:46px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;color:var(--text-3)}
+.srch input{border:0;outline:0;font:400 15px 'Inter',sans-serif;flex:1;background:transparent;color:var(--text)}
+.srch:focus-within{border-color:var(--brand-3);box-shadow:0 0 0 3px var(--brand-soft)}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;row-gap:6px;column-gap:12px;width:100%;text-align:left;padding:8px 10px;border-radius:10px}
+.brow.on{background:var(--gold-soft)}
+.brow .bl{grid-column:1/-1;font-size:14.5px;line-height:1.35}
+.brow .bl b{color:var(--text-3);font-weight:500;margin-right:6px}
+.brow .bv{font-weight:600;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.brow .pbar{height:8px;border-radius:4px}.brow .pbar i{border-radius:4px}
+@media (min-width:620px){.brow{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px}.brow .bl{grid-column:auto}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-3);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mq{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.mq:first-child{border-top:0;padding-top:0}
+.mq .pc{flex-shrink:0;min-width:52px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.mq .mt{display:flex;flex-direction:column;gap:3px}
+.mq .mt b{font-weight:600;line-height:1.4;font-size:15px}
+.mline{display:flex;align-items:center;gap:10px;font-size:14.5px;padding:9px 0;border-top:1px solid var(--line)}
+.mline:first-child{border-top:0}
+.dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+@media (min-width:900px){.wide .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.wide .wrap>.full{grid-column:1/-1}}
+/* real app additions */
+.skel{background:linear-gradient(90deg,var(--surface-2) 0%,#E6EAE6 50%,var(--surface-2) 100%);background-size:200% 100%;animation:sk 1.3s linear infinite;border-radius:8px}
+@keyframes sk{to{background-position:-200% 0}}
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+.spin.dk{border-color:var(--line-2);border-top-color:var(--brand)}
+.spin.lg{width:34px;height:34px;border-width:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:48px 24px;min-height:52vh}
+.center h2{font-size:20px;font-weight:600}
+.center .ico{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.err{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--err-soft);color:var(--err);font-size:14px;line-height:1.45}
+.err svg{margin-top:1px}
+.desc{font-size:15px;color:var(--text-2);line-height:1.6}
+.codechip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--brand-2)}
+.grp{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 4px -4px}
+.grp h2{font-size:16px;font-weight:600}
+.imgs{display:flex;flex-direction:column;gap:12px}
+.imgs img{width:100%;border-radius:14px;display:block;background:var(--surface-2)}
+.kplist{display:flex;flex-direction:column;gap:0}
+.kpl{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.kpl:first-child{border-top:0;padding-top:0}
+.kpl .n{width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.hist{display:flex;flex-direction:column}
+.hrw{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.hrw:first-child{border-top:0;padding-top:0}.hrw:last-child{padding-bottom:0}
+.hrw .mt{flex:1;display:flex;flex-direction:column;gap:2px}
+.hrw .mt b{font-weight:500;font-size:15px}
+.sync{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12.5px;color:var(--text-3);padding:4px 0}
+.mrow .thumb.img{background-size:cover;background-position:center}
+.mrow .thumb.img::after{content:'';position:absolute;inset:0;border-radius:12px;background:rgba(8,18,12,.15)}
+.mrow .thumb.img .ck{z-index:1}
+.pending{display:flex;gap:12px;align-items:center}
+.scope{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12px;font-weight:600;margin-top:8px}
+
+input.slot{width:100%;text-align:center;font:600 28px 'Inter',system-ui,sans-serif;letter-spacing:.14em;color:var(--text);background:var(--surface);outline:0;padding:0 12px;-webkit-appearance:none;appearance:none;text-transform:uppercase}
+input.slot::placeholder{font-size:16px;letter-spacing:0;font-weight:400;color:var(--text-3);text-transform:none}
+input.slot:focus{border-color:var(--brand-3);box-shadow:0 0 0 4px var(--brand-soft)}
+</style>
+</head>
+<body>
+<div id="app"><div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1D3D2E;color:#fff;font:500 15px Inter,system-ui,sans-serif">Memuatkan Safety E-Learning…</div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px;font-family:sans-serif">Sila hidupkan JavaScript untuk menggunakan Safety E-Learning.</p></noscript>
+<script>
+{
+/* ================= settings ================= */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbxWoSbLkKvljy9TO_yDyM-1Wa8uXq4y-COcu2OwG1INc341J7mAG9HtPUz7cbOval2V/exec',
+  APP_URL: 'https://tp2-safety.github.io/elearning/',
+  TIMEOUT_MS: 30000
+};
+const LOGO = 'data:image/png;base64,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';
+const P = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+  clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  shield: '<path d="M12 2l8 3.2v6.6c0 5-3.4 8.6-8 10.2-4.6-1.6-8-5.2-8-10.2V5.2z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  boot: '<path d="M6 3h6v8l6.5 2.2A2.5 2.5 0 0 1 20 15.5V19H4v-3h2z"/><path d="M4 16h16"/>',
+  ear: '<path d="M7 9a5 5 0 0 1 10 0c0 3.5-3 4.5-3 8a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0"/>',
+  hand: '<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 14a1.5 1.5 0 0 1 2.4-1.8L8 14"/>',
+  check: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 4-4"/>',
+  box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  broom: '<path d="M20 3l-7.5 7.5"/><path d="M10 9.5l4.5 4.5-2.5 7H4l1.2-5.2A7 7 0 0 1 10 9.5z"/><path d="M8 21l1.6-3.4M11 21l1.2-2.4"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.8-4M4 3v4h4M4 13a8 8 0 0 0 14.8 4M20 21v-4h-4"/>',
+  bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 3 8 3 8H3s3-2 3-8"/><path d="M10 21h4"/>',
+  power: '<path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>',
+  door: '<path d="M13 3h6v18h-6"/><path d="M9 16l4-4-4-4M13 12H3"/>',
+  pin: '<path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  flame: '<path d="M12 22a7 7 0 0 0 7-7c0-4.5-3-6.5-4.5-10.5C12.5 6.5 12 8.5 12 10c-1-.7-2-2-2-4-2.5 2-5 5.2-5 9a7 7 0 0 0 7 7z"/>',
+  ext: '<rect x="8" y="8" width="8" height="14" rx="3"/><path d="M12 8V5M10 5h5.5L19 3M15.5 5v3M8 13h8"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/>',
+  mobile: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+  file: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  drop: '<path d="M12 3s6 7 6 11.5a6 6 0 0 1-12 0C6 10 12 3 12 3z"/>',
+  lift: '<path d="M5 10h14v10H5z"/><path d="M12 3v4M9.5 5.5 12 3l2.5 2.5"/>',
+  trolley: '<path d="M3 4h2.5L8 16h11"/><path d="M8.5 7H20l-1.5 6H9.7"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3M16 7l3 3M14 9l2 2"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  mega: '<path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18.5 8.5a5 5 0 0 1 0 7"/>',
+  qr: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v.01M14 20h3M20 18v3"/>',
+  stairs: '<path d="M3 21h5v-5h5v-5h5V6h3"/><path d="M4 12 15 3"/>',
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  book: '<path d="M12 7c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V5c-3 0-6 .5-8 2zM12 7v13"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  tick: '<path d="M5 12l5 5L20 7"/>',
+  play: '<path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/>',
+  pause: '<path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor" stroke="none"/>',
+  speaker: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+  medal: '<circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  out: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+  pulse: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  bksp: '<path d="M21 5H9.5L3 12l6.5 7H21z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/>',
+  film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/>'
+};
+
+const I = (n, s = 24, w = 2.4, extra = '') => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}>${P[n] || P.shield}</svg>`;
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = s => document.querySelector(s);
+const app = $('#app');
+
+/* ================= storage (this phone only) ================= */
+const store = (k, v) => {
+  try {
+    if (v === undefined) return JSON.parse(localStorage.getItem('fcel.' + k));
+    if (v === null) localStorage.removeItem('fcel.' + k); else localStorage.setItem('fcel.' + k, JSON.stringify(v));
+  } catch (e) { return null; }
+};
+const sess = (k, v) => {
+  try {
+    if (v === undefined) return sessionStorage.getItem('fcel.' + k);
+    if (v === null) sessionStorage.removeItem('fcel.' + k); else sessionStorage.setItem('fcel.' + k, v);
+  } catch (e) { return null; }
+};
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+/* ================= server ================= */
+class ApiError extends Error { constructor(code) { super(code); this.code = code; } }
+async function call(url, opt) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), CONFIG.TIMEOUT_MS);
+  let r;
+  try { r = await fetch(url, Object.assign({ signal: ctl.signal, redirect: 'follow' }, opt)); }
+  catch (e) { throw new ApiError('NETWORK'); }
+  finally { clearTimeout(t); }
+  let j; try { j = await r.json(); } catch (e) { throw new ApiError('BAD_REPLY'); }
+  if (!j || !j.ok) throw new ApiError((j && j.error) || 'UNKNOWN');
+  return j;
+}
+const apiGet = (action, params) => { const u = new URL(CONFIG.API_URL); u.searchParams.set('action', action); Object.entries(params || {}).forEach(([k, v]) => u.searchParams.set(k, v)); return call(u.toString()); };
+const apiPost = body => call(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(body) }); // plain text body: no CORS preflight
+const device = () => (navigator.userAgent || '').slice(0, 120);
+function msgOf(e) {
+  const c = e && (e.code || e.message);
+  if (c === 'NETWORK') return 'Tiada sambungan ke pelayan. Semak internet anda dan cuba lagi.';
+  if (c === 'ID_NOT_FOUND') return 'Nombor pekerja ini tidak dijumpai atau tidak aktif. Semak kad pekerja anda atau hubungi penyelia.';
+  if (c === 'SESSION_EXPIRED') return 'Sesi kuiz telah tamat. Sila mula kuiz semula.';
+  if (c === 'Wrong PIN') return 'PIN salah. Cuba lagi.';
+  if (c === 'MODULE_NOT_FOUND') return 'Modul ini tidak lagi dibuka.';
+  if (c === 'Unknown action') return 'Fungsi ini memerlukan kemas kini pelayan (Code.gs v3.3).';
+  return 'Ralat pelayan: ' + c;
+}
+
+/* ================= helpers ================= */
+const fmtDate = d => { if (!d) return '–'; const x = new Date(d); return isNaN(x) ? '–' : String(x.getDate()).padStart(2, '0') + '/' + String(x.getMonth() + 1).padStart(2, '0') + '/' + x.getFullYear(); };
+const fmtSecs = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const firstName = n => String(n || '').split(' ')[0];
+const initials = n => String(n || '?').split(' ').filter(w => w && !/^(bin|binti|a\/l|a\/p|anak|bt|b\.)$/i.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Selamat pagi' : h < 14 ? 'Selamat tengah hari' : h < 19 ? 'Selamat petang' : 'Selamat malam'; };
+function toast(t) { const el = $('#toast'); el.textContent = t; el.className = 'toast on'; clearTimeout(toast.h); toast.h = setTimeout(() => { el.className = 'toast'; }, 3000); }
+const STATUS = { 'Done': ['Lulus', 'b-ok'], 'Due soon': ['Hampir ulang', 'b-gold'], 'Overdue': ['Lewat ulang', 'b-err'], 'Not passed': ['Belum lulus', 'b-err'], 'Not started': ['Belum mula', 'b-mute'] };
+const isDone = st => st === 'Done' || st === 'Due soon';
+const isSWI = m => /^SWI/i.test(String(m.category || ''));
+const codeOf = m => isSWI(m) ? String(m.category).trim() : '';
+const kindOf = m => isSWI(m) ? 'Safe Work Indication' : (m.category === 'Asas' ? 'Asas keselamatan' : (m.category || 'Latihan'));
+const KW = [[/\bstop\b|e-stop/i, 'power'], [/tunggu/i, 'clock'], [/technician|guard/i, 'phone'], [/semak|start/i, 'check'], [/cermin mata/i, 'eye'], [/jari/i, 'hand'], [/tangga/i, 'stairs'], [/susur|pegang/i, 'hand'], [/pandang|mata|lihat|langkah/i, 'eye'], [/telefon/i, 'mobile'], [/lari|lompat/i, 'alert'], [/simpan|lapang|barang/i, 'box'],
+  [/lapor/i, 'mega'], [/ppe|kasut|sarung/i, 'boot'], [/kimia|sds/i, 'flask'], [/api|kebakaran/i, 'flame'], [/kecemasan|berkumpul/i, 'pin'], [/mesin|loto/i, 'gear'], [/angkat/i, 'box'], [/5s|kemas/i, 'broom'], [/uauc|bahaya/i, 'alert']];
+const iconFor = t => (KW.find(([r]) => r.test(String(t || ''))) || [0, 'shield'])[1];
+const vid = m => m.type === 'video' ? (m.links || []).find(l => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(l)) || m.links[0] : null;
+
+/* ================= state ================= */
+let ME = store('user');                       // { staffId, name, section, position }
+let MODS = store('mods');                     // { modules, upcoming } from the Sheet
+let PERF = ME ? store('perf.' + ME.staffId) : null;
+let RECS = null, LOAD = { busy: false, err: '' };
+let V = { name: sess('pin') ? 'dash' : ME ? 'home' : 'login' };
+let L = { id: '', step: 'enter', busy: false, err: '', who: null };
+let F = null, SH = null, timer = null;
+let D = { pin: sess('pin') || '', ok: !!sess('pin'), busy: false, err: '', data: null, act: null, actErr: '', mod: 'all', q: '', filter: 'all', sec: 'all', show: 30, af: 'today', asec: 'all', who: null };
+let DL = null;
+(async () => { try { if (window.claude && claude.use) DL = await claude.use('downloads'); } catch (e) { DL = null; } })();
+
+const myMods = () => {
+  const all = (MODS && MODS.modules) || [];
+  if (PERF && PERF.modules) { const ids = new Set(PERF.modules.map(x => x.moduleId)); return all.filter(m => ids.has(m.id)); }
+  return all.filter(m => { const t = String(m.targets || 'ALL').toUpperCase().split(',').map(s => s.trim()); return t.includes('ALL') || (ME && t.includes(String(ME.section).toUpperCase())); });
+};
+const pm = id => (PERF && PERF.modules || []).find(x => x.moduleId === id);
+const stOf = id => (pm(id) || {}).status || 'Not started';
+const nextMod = () => myMods().find(m => !isDone(stOf(m.id)));
+
+async function refresh(silent) {
+  if (!ME || LOAD.busy) return;
+  LOAD.busy = true; LOAD.err = ''; if (!silent) render();
+  try {
+    const [mods, perf] = await Promise.all([apiGet('getModules'), apiPost({ action: 'myPerformance', staffId: ME.staffId })]);
+    MODS = { modules: mods.modules || [], upcoming: mods.upcoming || [] }; store('mods', MODS);
+    PERF = perf; store('perf.' + ME.staffId, PERF);
+    if (perf.name) { ME = Object.assign(ME, { name: perf.name, section: perf.section }); store('user', ME); }
+  } catch (e) {
+    LOAD.err = msgOf(e);
+    if (e.code === 'ID_NOT_FOUND') { signOut(); toast('Akaun anda tidak lagi aktif. Sila log masuk semula.'); }
+  } finally { LOAD.busy = false; }
+  if (V.name !== 'mod') render();
+  flushQueue();
+}
+async function loadRecords() {
+  if (!ME) return;
+  try { RECS = (await apiPost({ action: 'myRecords', staffId: ME.staffId })).records || []; } catch (e) { RECS = RECS || null; }
+  if (V.name === 'perf') render();
+}
+function signOut() { if (ME) store('perf.' + ME.staffId, null); ME = null; PERF = null; RECS = null; store('user', null); sess('visit', null); F = null; SH = null; L = { id: '', step: 'enter', busy: false, err: '', who: null }; go('login'); }
+
+/* results that could not be sent (no signal) are kept and sent later */
+async function flushQueue() {
+  const q = store('queue') || []; if (!q.length) return;
+  const left = [];
+  for (const b of q) { try { await apiPost(b); } catch (e) { if (e.code === 'NETWORK') left.push(b); } }
+  store('queue', left.length ? left : null);
+  if (left.length < q.length) { toast('Keputusan tertangguh telah dihantar.'); refresh(true); }
+}
+
+/* ================= read aloud ================= */
+let speakId = null;
+function say(text, id) {
+  const sy = window.speechSynthesis;
+  if (!sy) { toast('Suara tidak disokong di telefon ini'); return; }
+  try {
+    if (id && speakId === id && sy.speaking) { sy.cancel(); speakId = null; refreshSpeak(); return; }
+    sy.cancel();
+    const u = new SpeechSynthesisUtterance(text), vs = sy.getVoices();
+    const v = vs.find(x => /^ms/i.test(x.lang)) || vs.find(x => /^id/i.test(x.lang));
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'ms-MY';
+    u.rate = 0.95; u.onend = u.onerror = () => { if (speakId === id) { speakId = null; refreshSpeak(); } };
+    speakId = id || null; sy.speak(u); refreshSpeak();
+  } catch (e) { toast('Suara tidak dapat dimainkan'); }
+}
+function hush() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} speakId = null; }
+function refreshSpeak() { document.querySelectorAll('[data-say-id]').forEach(b => { const on = b.dataset.sayId === speakId; b.innerHTML = I('speaker', 16, 2) + (on ? 'Berhenti' : 'Dengar'); b.setAttribute('aria-pressed', on); }); }
+const speakBtn = (id, text) => `<button class="chipbtn" data-act="say" data-say-id="${esc(id)}" data-text="${esc(text)}">${I('speaker', 16, 2)}Dengar</button>`;
+
+/* ================= building blocks ================= */
+function ring(pct, size, stroke, color, label) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(100, pct)) / 100), h = size / 2;
+  return `<span class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="${stroke}"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${color || 'var(--brand-3)'}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 ${h} ${h})"/></svg><b style="font-size:${Math.round(size / 4.3)}px">${label == null ? Math.round(pct) + '%' : label}</b></span>`;
+}
+const chev = (s = 18) => I('chev', s, 2.2, 'class="chev"');
+const appBar = () => `<header class="abar"><div class="brand"><img src="${LOGO}" alt="Faber-Castell"><span class="sep"></span><span class="appn">Safety E-Learning</span></div></header>`;
+const band = inner => `<section class="band">${appBar()}<div class="band-t">${inner}</div></section>`;
+const secH = (t, right) => `<div class="sec-h"><h2>${t}</h2>${right || ''}</div>`;
+const keypad = act => `<div class="keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'].map(k =>
+  `<button class="${k === 'C' || k === '⌫' ? 'f' : ''}" data-act="${act}" data-v="${k}" aria-label="${k === '⌫' ? 'Padam' : (k === 'C' ? 'Kosongkan' : k)}">${k === '⌫' ? I('bksp', 24, 1.9) : k === 'C' ? 'Kosongkan' : k}</button>`).join('')}</div>`;
+const btnBusy = (label, busy) => busy ? `<span class="spin"></span>${label}` : label;
+function cover(m, o) {
+  o = o || {};
+  const tag = o.tag || '';
+  if (m.thumbnail) return `<div class="cover" style="background-image:linear-gradient(180deg,rgba(8,18,12,.15),rgba(8,18,12,.6)),url('${esc(m.thumbnail)}')">${tag}${vid(m) ? `<span class="cv-play">${I('play', o.mini ? 16 : 22)}</span>` : ''}</div>`;
+  return `<div class="cover pl">${tag}<span class="cv-ic">${I(iconFor(m.titleBM), o.mini ? 26 : 42, 1.6)}</span></div>`;
+}
+function thumb(m, st) {
+  const mark = isDone(st) ? `<span class="ck">${I('tick', 11, 3.6)}</span>` : (st === 'Not passed' || st === 'Overdue') ? `<span class="ck x">${I('x', 10, 3.6)}</span>` : '';
+  return m.thumbnail ? `<span class="thumb img" style="background-image:url('${esc(m.thumbnail)}')">${mark}</span>` : `<span class="thumb">${I(iconFor(m.titleBM), 22, 1.8)}${mark}</span>`;
+}
+const stBadge = st => { const s = STATUS[st] || STATUS['Not started']; return `<span class="badge ${s[1]}">${s[0]}</span>`; };
+const codeLine = m => `<span class="codechip">${isSWI(m) ? I('clip', 14, 2.2) : I('shield', 14, 2.2)}${esc(codeOf(m) || kindOf(m))}${codeOf(m) ? ' · ' + kindOf(m) : ''}</span>`;
+const syncLine = () => LOAD.busy ? `<div class="sync"><span class="spin dk" style="width:14px;height:14px"></span>Mengemas kini…</div>`
+  : LOAD.err ? `<div class="err">${I('alert', 18, 2.2)}<span>${esc(LOAD.err)} <button class="link" data-act="refresh">Cuba lagi</button></span></div>` : '';
+
+/* ================= login ================= */
+function vLogin() {
+  let pane;
+  if (L.step === 'enter') {
+    pane = `<div class="ph2"><h2>Log masuk</h2><p class="muted">Masukkan nombor pada kad pekerja anda.</p></div>
+      <input id="sid" class="slot ${L.id ? 'has' : ''}" data-input="sid" value="${esc(L.id)}" placeholder="Nombor pekerja" aria-label="Nombor pekerja" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="${L.text ? 'text' : 'none'}" enterkeyhint="go">
+      ${L.err ? `<div class="err">${I('alert', 18, 2.2)}<span>${esc(L.err)}</span></div>` : ''}
+      ${L.text ? '' : keypad('key')}
+      <button class="btn" data-act="check" ${L.id && !L.busy ? '' : 'disabled'}>${L.busy ? btnBusy('Menyemak…', true) : 'Teruskan' + I('chev', 18, 2.4)}</button>
+      <div class="login-f"><button class="link" data-act="kbd">${L.text ? I('bksp', 16, 2) + '&nbsp;Guna pad nombor' : I('file', 16, 2) + '&nbsp;Nombor ada huruf? Guna papan kekunci'}</button><button class="link" data-act="mgr">${I('chart', 16, 2.2)}&nbsp;Log masuk pengurus</button></div>`;
+  } else {
+    const w = L.who;
+    pane = `<div class="who"><span class="av xl">${esc(initials(w.name))}</span><b class="wn">${esc(w.name)}</b><span class="muted">${esc(w.staffId)} · ${esc(w.section)}</span></div>
+      <p class="muted" style="text-align:center">Adakah ini anda?</p>
+      <button class="btn" data-act="yes">Ya, ini saya</button>
+      <button class="btn sec" data-act="notme">Bukan saya</button>`;
+  }
+  return `<div class="login"><section class="hero"><img src="${LOGO}" alt="Faber-Castell">
+      <div class="w1">Selamat datang ke</div><h1>Safety E-Learning</h1><p>Faber-Castell Malaysia · Latihan keselamatan untuk semua pekerja</p></section>
+    <div class="pane"><div class="pane-in">${pane}</div></div></div>`;
+}
+
+/* ================= home ================= */
+function vHome() {
+  const mods = myMods(), ready = !!(MODS && PERF);
+  const done = mods.filter(m => isDone(stOf(m.id))).length, total = mods.length, pct = total ? done / total * 100 : 0, nx = nextMod();
+  const stat = !total ? ['Tiada modul', 'b-mute'] : done === total ? ['Patuh', 'b-ok'] : done ? ['Dalam proses', 'b-gold'] : ['Belum mula', 'b-mute'];
+  let h = band(`<div class="greet"><div><div class="hi">${greet()},</div><h1>${esc(ME.name)}</h1><p>${esc(ME.staffId)} · ${esc(ME.section)}</p></div>
+      <button class="avbtn" data-act="settings" aria-label="Akaun">${esc(initials(ME.name))}</button></div>`);
+  h += '<main class="wrap">';
+  if (!ready) {
+    h += `<div class="card prog-card"><span class="skel" style="width:72px;height:72px;border-radius:50%"></span><span class="t"><span class="skel" style="height:12px;width:40%"></span><span class="skel" style="height:18px;width:80%;margin-top:6px"></span></span></div>
+      <div class="card task"><div class="skel" style="height:156px;border-radius:0"></div><div class="body"><span class="skel" style="height:20px;width:70%"></span><span class="skel" style="height:52px"></span></div></div>${syncLine()}</main>`;
+    return h;
+  }
+  h += `<button class="card prog-card" data-act="nav" data-v="perf">${ring(pct, 72, 7, done === total && total ? 'var(--ok)' : 'var(--brand-3)')}
+      <span class="t"><span class="eyebrow">Kemajuan latihan</span><b>${done} daripada ${total} modul selesai</b><span class="r"><span class="badge ${stat[1]}">${stat[0]}</span></span></span>${chev(20)}</button>`;
+  if (nx) {
+    const st = stOf(nx.id), retry = st === 'Not passed', redo = st === 'Overdue', p = pm(nx.id);
+    h += secH(retry ? 'Cuba sekali lagi' : redo ? 'Perlu ulang latihan' : 'Teruskan belajar') + `<article class="card task">${cover(nx, { tag: `<span class="cv-tag badge dark">${esc(codeOf(nx) || kindOf(nx))}</span>` })}
+      <div class="body"><div>${codeLine(nx)}<div class="ttl" style="margin-top:4px">${esc(nx.titleBM)}</div></div>
+        ${nx.descBM ? `<p class="desc">${esc(nx.descBM)}</p>` : ''}
+        <div class="steps"><span><i>1</i>Tonton</span><span class="ln"></span><span><i>2</i>Ingat</span><span class="ln"></span><span><i>3</i>Jawab</span></div>
+        ${retry && p ? `<div class="note gold">${I('refresh', 16, 2.2)}<span>Markah terbaik anda ${p.bestScore}%. Perlu ${nx.passMark}% untuk lulus.</span></div>` : ''}
+        ${redo ? `<div class="note gold">${I('clock', 16, 2.2)}<span>Tempoh sah latihan ini telah tamat. Sila ulang modul.</span></div>` : ''}
+        <button class="btn" data-act="open" data-v="${esc(nx.id)}">${I('play', 16)}${retry ? 'Cuba lagi' : redo ? 'Ulang modul' : 'Mula modul'}</button></div></article>`;
+  } else if (total) {
+    const due = (PERF.modules || []).map(x => x.due).filter(Boolean).sort()[0];
+    h += `<div class="card done-card"><span class="medal">${I('medal', 30, 1.8)}</span><h2>Tahniah! Semua modul selesai</h2>
+      <p class="muted">Anda telah lulus semua modul yang dibuka untuk anda.${due ? ` Ulang kaji sebelum ${fmtDate(due)}.` : ''}</p>
+      <button class="btn sec" data-act="nav" data-v="perf">Lihat sijil saya</button></div>`;
+  } else h += `<div class="card plain empty">${I('book', 28, 1.6)}<b>Belum ada modul</b><span class="small">Modul latihan akan dibuka tidak lama lagi.</span></div>`;
+  const rest = mods.filter(m => m !== nx);
+  if (rest.length) h += secH('Modul anda', `<button class="link" data-act="nav" data-v="learn">Lihat semua${I('chev', 16, 2.2)}</button>`)
+    + `<div class="list">${rest.slice(0, 4).map(m => modRow(m)).join('')}</div>`;
+  const up = (MODS.upcoming || []).slice(0, 3);
+  if (up.length) h += secH('Akan dibuka') + `<div class="list">${up.map(u => `<div class="mrow lock"><span class="thumb lk">${I('lock', 20, 2)}</span><span class="mt"><b>${esc(u.titleBM)}</b><span class="ms">Dibuka ${fmtDate(u.releaseDate)}</span></span></div>`).join('')}</div>`;
+  const wk = (PERF.weak || [])[0];
+  if (wk) h += secH('Ingat semula') + `<button class="card plain tip" data-act="nav" data-v="perf"><span class="ti">${I('bulb', 20, 2)}</span>
+      <span class="tt"><b>${esc(wk.explanation || wk.correctText)}</b><span class="tiny">Daripada modul: ${esc(wk.titleBM)}</span></span></button>`;
+  return h + syncLine() + '</main>';
+}
+function modRow(m) {
+  const st = stOf(m.id), p = pm(m.id), nx = nextMod(), isNext = nx && nx.id === m.id;
+  const code = codeOf(m) || kindOf(m);
+  const extra = code + (isDone(st) && p && p.due ? ` · Sah hingga ${fmtDate(p.due)}` : p && p.tries ? ` · Markah terbaik ${p.bestScore}%` : '');
+  return `<button class="mrow ${isNext ? 'next' : ''}" data-act="open" data-v="${esc(m.id)}">${thumb(m, st)}
+    <span class="mt"><b>${esc(m.titleBM)}</b><span class="ms">${stBadge(st)}<span>${esc(extra)}</span></span></span>${isNext ? `<span class="go">${st === 'Not started' ? 'Mula' : 'Cuba'}</span>` : chev()}</button>`;
+}
+
+/* ================= modules list ================= */
+function vLearn() {
+  const mods = myMods(), done = mods.filter(m => isDone(stOf(m.id))).length;
+  let h = band(`<h1>Modul latihan</h1><p>${mods.length} modul · ${done} selesai</p>`) + '<main class="wrap">';
+  if (!MODS) return h + `<div class="card"><span class="skel" style="height:64px;display:block"></span></div>${syncLine()}</main>`;
+  h += `<div class="card status-card">${ring(mods.length ? done / mods.length * 100 : 0, 60, 6)}<div class="t"><span class="eyebrow">Semua modul</span><b>${done} daripada ${mods.length} selesai</b><span class="muted small">Lulus ${(mods[0] || {}).passMark || 80}% atau lebih untuk setiap modul</span></div></div>`;
+  const up = MODS.upcoming || [];
+  if (mods.length || up.length) h += `<div class="list">${mods.map(modRow).join('')}${up.map(u => `<div class="mrow lock"><span class="thumb lk">${I('lock', 20, 2)}</span><span class="mt"><b>${esc(u.titleBM)}</b><span class="ms"><span class="badge b-mute">Akan dibuka</span><span>${esc(codeOf(u) ? codeOf(u) + ' · ' : '')}${fmtDate(u.releaseDate)}</span></span></span></div>`).join('')}</div>`;
+  if (!mods.length) h += `<div class="card plain empty">${I('book', 28, 1.6)}<b>Belum ada modul untuk anda</b><span class="small">Hubungi Pegawai Keselamatan jika anda rasa ini salah.</span></div>`;
+  return h + syncLine() + '</main>';
+}
+
+/* ================= prestasi ================= */
+function vPerf() {
+  let h = band(`<div class="greet"><div class="pf"><span class="av lg">${esc(initials(ME.name))}</span><div><h1>${esc(ME.name)}</h1><p>${esc(ME.staffId)} · ${esc(ME.section)}</p></div></div>
+      <button class="avbtn" data-act="settings" aria-label="Tetapan">${I('gear', 18, 2)}</button></div>`) + '<main class="wrap">';
+  if (!PERF) return h + `<div class="card"><span class="skel" style="height:80px;display:block"></span></div>${syncLine()}</main>`;
+  const t = PERF.totals || {}, mods = myMods(), done = mods.filter(m => isDone(stOf(m.id))).length, nx = nextMod();
+  const certs = (PERF.modules || []).filter(x => x.lastPass);
+  h += `<div class="card status-card">${ring(mods.length ? done / mods.length * 100 : 0, 68, 7, PERF.compliant ? 'var(--ok)' : 'var(--brand-3)')}
+      <div class="t"><span class="eyebrow">Status latihan</span><b>${PERF.compliant && mods.length ? 'Patuh · semua modul selesai' : (mods.length - done) + ' modul belum selesai'}</b>
+        <span class="muted small">${nx ? 'Seterusnya: ' + esc(nx.titleBM) : 'Anda telah melengkapkan latihan yang diperlukan'}</span></div></div>
+    <div class="tiles"><div><b>${done}/${mods.length}</b><span>Modul lulus</span></div><div><b>${t.avgScore == null ? '–' : t.avgScore + '%'}</b><span>Purata markah terbaik</span></div>
+      <div><b>${t.firstTry || 0}/${t.tried || 0}</b><span>Lulus cubaan pertama</span></div><div><b>${t.minutes || 0} min</b><span>Masa menjawab</span></div></div>
+    ${secH('Status modul')}<div class="list">${mods.map(m => { const p = pm(m.id) || {}, st = stOf(m.id);
+      return `<button class="mrow" data-act="open" data-v="${esc(m.id)}">${thumb(m, st)}<span class="mt"><b>${esc(m.titleBM)}</b><span class="ms">${stBadge(st)}<span>${p.due ? 'Sah hingga ' + fmtDate(p.due) : p.tries ? p.tries + ' cubaan · terbaik ' + p.bestScore + '%' : esc(codeOf(m) || kindOf(m))}</span></span></span>${chev()}</button>`; }).join('') || '<div class="mrow"><span class="muted">Tiada modul.</span></div>'}</div>
+    ${secH('Sijil saya', `<span class="tiny">${certs.length} sijil</span>`)}
+    ${certs.length ? `<div class="list">${certs.map(x => `<button class="mrow" data-act="cert" data-v="${esc(x.moduleId)}"><span class="thumb gold">${I('medal', 22, 1.8)}</span><span class="mt"><b>${esc(x.titleBM)}</b><span class="ms">Lulus ${fmtDate(x.lastPass)} · terbaik ${x.bestScore}%</span></span>${chev()}</button>`).join('')}</div>`
+      : `<div class="card plain empty">${I('medal', 28, 1.6)}<b>Belum ada sijil</b><span class="small">Lulus satu modul untuk mendapat sijil pertama anda.</span></div>`}
+    ${secH('Ulang kaji', `<span class="tiny">${(PERF.weak || []).length} perkara</span>`)}
+    ${(PERF.weak || []).length ? `<div class="card plain rev">${PERF.weak.slice(0, 8).map(x => `<div class="rv"><div class="q">${esc(x.textBM)}</div><div class="a ok">${I('tick', 16, 2.6)}<span>Jawapan betul: ${esc(x.correctText)}</span></div>${x.explanation ? `<div class="a tip">${I('bulb', 16, 2.2)}<span>${esc(x.explanation)}</span></div>` : ''}</div>`).join('')}</div>`
+      : `<div class="card plain empty">${I('tick', 26, 2)}<b>Tiada jawapan salah</b><span class="small">Soalan yang salah dalam cubaan terakhir akan disenaraikan di sini.</span></div>`}
+    ${secH('Sejarah cubaan')}
+    ${RECS == null ? `<div class="card plain"><div class="sync"><span class="spin dk" style="width:14px;height:14px"></span>Memuatkan…</div></div>`
+      : RECS.length ? `<div class="card plain hist">${RECS.slice(0, 12).map(r => `<div class="hrw"><span class="thumb ${r.result === 'Pass' ? '' : 'red'}" style="width:40px;height:40px;${r.result === 'Pass' ? 'background:var(--ok-soft);color:var(--ok)' : ''}">${I(r.result === 'Pass' ? 'tick' : 'x', 18, 2.6)}</span>
+          <span class="mt"><b>${esc(r.titleBM)}</b><span class="tiny">${fmtDate(r.date)} · cubaan ke-${esc(r.attemptNo)}</span></span><span class="badge ${r.result === 'Pass' ? 'b-ok' : 'b-err'}">${esc(r.score)}%</span></div>`).join('')}</div>`
+      : `<div class="card plain empty"><span class="small">Belum ada cubaan.</span></div>`}
+    ${syncLine()}</main>`;
+  return h;
+}
+
+/* ================= module player ================= */
+function openMod(id) {
+  const m = myMods().find(x => x.id === id); if (!m) { toast('Modul tidak dijumpai'); return; }
+  stopVideo(); hush();
+  const w = store('watched') || {};
+  F = { m, step: 'watch', watched: !!w[m.id] || (pm(m.id) || {}).tries > 0, k: 0, maxT: 0, resumeT: 0, start: new Date().toISOString() };
+  V = { name: 'mod', back: V.name === 'mod' ? (V.back || 'home') : V.name }; render(); window.scrollTo(0, 0);
+}
+function markWatched() { F.watched = true; const w = store('watched') || {}; w[F.m.id] = true; store('watched', w); }
+function mpTop(m, idx, frac) {
+  const labels = ['Tonton', 'Ingat', 'Jawab'];
+  return `<header class="mp-top"><div class="mp-row"><button class="iconbtn" data-act="close" aria-label="Tutup">${I('x', 22, 2.2)}</button>
+      <div class="tt"><small>${idx < 3 ? `Langkah ${idx + 1} daripada 3 · ${labels[idx]}` : 'Keputusan'}</small><b>${esc(codeOf(m) ? codeOf(m) + ' · ' : '')}${esc(m.titleBM)}</b></div></div>
+    ${idx < 3 ? `<div class="track">${labels.map((_, i) => `<span><i style="width:${i < idx ? 100 : i === idx ? Math.round((frac || 0) * 100) : 0}%"></i></span>`).join('')}</div>` : ''}</header>`;
+}
+const mpFoot = inner => `<footer class="mp-foot"><div class="in">${inner}</div></footer>`;
+const mp = (top, body, foot, cls) => `<div class="mp">${top}<main class="mp-body ${cls || ''}">${body}</main>${foot || ''}</div>`;
+function vWatch() {
+  const m = F.m, done = F.watched, src = vid(m), dur = (m.durationMin || 0) * 60;
+  let media;
+  if (src) {
+    const pct = F.dur ? Math.min(100, F.maxT / F.dur * 100) : 0;
+    media = `<div class="stage" id="stage"><video id="vid" src="${esc(src)}" ${m.thumbnail ? `poster="${esc(m.thumbnail)}"` : ''} playsinline webkit-playsinline preload="metadata"></video>
+      <button class="playbig" id="vplay" data-act="vplay" aria-label="Main video"><span>${I(done ? 'refresh' : 'play', 28, 2.4)}</span></button>
+      <div class="prog"><div class="vbar"><i id="vfill" style="width:${pct}%"></i></div><span id="vtime">${fmtSecs(F.maxT)} / ${F.dur ? fmtSecs(F.dur) : '–:––'}</span></div></div>
+      <div class="ctrls"><button class="chipbtn" id="vpause" data-act="vpause" hidden>${I('pause', 14)}Jeda</button><button class="chipbtn" data-act="vfull">${I('expand', 16, 2)}Skrin penuh</button></div>`;
+  } else if (m.type === 'images' && (m.links || []).length) {
+    media = `<div class="imgs">${m.links.map((l, i) => `<img src="${esc(l)}" alt="Bahan ${i + 1}" loading="lazy">`).join('')}</div>`;
+  } else {
+    media = `<div class="list">${(m.links || []).map((l, i) => `<a class="mrow" href="${esc(l)}" target="_blank" rel="noopener" data-act="opened"><span class="thumb lk">${I('file', 20, 2)}</span><span class="mt"><b>Bahan rujukan ${i + 1}</b><span class="ms">Buka dalam tab baharu</span></span>${chev()}</a>`).join('') || '<div class="mrow"><span class="muted">Tiada bahan.</span></div>'}</div>`;
+  }
+  const body = `${media}<div class="vmeta">${codeLine(m)}<h2 style="margin-top:4px">${esc(m.titleBM)}</h2>${src ? `<p>${I('film', 16, 2)}Video${dur ? ' · ' + (m.durationMin) + ' min' : ''}</p>` : ''}</div>
+    ${m.descBM ? `<p class="desc">${esc(m.descBM)}</p>` : ''}
+    <div class="note ${done ? 'ok' : ''}" id="vnote">${I(done ? 'tick' : 'clock', 18, 2.2)}<span>${done ? 'Selesai. Teruskan ke poin penting.' : src ? 'Tonton video hingga habis untuk teruskan. Video tidak boleh dilangkau.' : 'Baca bahan ini dahulu, kemudian teruskan.'}</span></div>`;
+  const canNext = done || !src;
+  return mp(mpTop(m, 0, done ? 1 : (F.dur ? F.maxT / F.dur : 0)), body, mpFoot(`<button class="btn" data-act="tokeys" ${canNext ? '' : 'disabled'}>${(m.keyPointsBM || []).length ? 'Seterusnya: Poin penting' : 'Seterusnya: Kuiz'}${I('chev', 18, 2.4)}</button>`));
+}
+function bindVideo() {
+  const v = $('#vid'); if (!v || !F) return;
+  const play = $('#vplay'), pause = $('#vpause'), fill = $('#vfill'), tm = $('#vtime');
+  v.addEventListener('loadedmetadata', () => { F.dur = v.duration; tm.textContent = fmtSecs(F.maxT) + ' / ' + fmtSecs(v.duration); if (F.resumeT && F.resumeT < v.duration - 1) v.currentTime = F.resumeT; });
+  v.addEventListener('timeupdate', () => {
+    if (!v.seeking && v.currentTime > F.maxT && v.currentTime - F.maxT < 2) F.maxT = v.currentTime;
+    const d = v.duration || F.dur || 1; fill.style.width = Math.min(100, v.currentTime / d * 100) + '%';
+    tm.textContent = fmtSecs(v.currentTime) + ' / ' + fmtSecs(d); F.resumeT = v.currentTime;
+    const tr = document.querySelector('.track span i'); if (tr && !F.watched) tr.style.width = Math.round(F.maxT / d * 100) + '%';
+  });
+  v.addEventListener('seeking', () => { if (!F.watched && v.currentTime > F.maxT + 0.5) v.currentTime = F.maxT; });
+  v.addEventListener('play', () => { play.hidden = true; pause.hidden = false; });
+  v.addEventListener('pause', () => { if (!v.ended) { play.hidden = false; pause.hidden = true; } });
+  v.addEventListener('ended', () => { markWatched(); F.maxT = v.duration; F.resumeT = 0; render(); });
+  v.addEventListener('error', () => {
+    const n = $('#vnote'); if (n) { n.className = 'note gold'; n.innerHTML = I('alert', 18, 2.2) + '<span>Video tidak dapat dimainkan. Semak sambungan internet, kemudian tutup dan buka semula modul.</span>'; }
+  });
+}
+function stopVideo() { if (timer) { clearInterval(timer); timer = null; } }
+function vKeys() {
+  const m = F.m, kps = m.keyPointsBM || [], kp = kps[F.k], last = F.k === kps.length - 1;
+  const body = `<div class="hrow"><span class="eyebrow">Poin penting ${F.k + 1} daripada ${kps.length}</span>${speakBtn('kp-' + m.id + F.k, kp)}</div>
+    <div class="kcard"><span class="kic">${I(iconFor(kp), 32, 1.8)}</span><p>${esc(kp)}</p></div>
+    <div class="dots">${kps.map((_, i) => `<span class="${i === F.k ? 'on' : i < F.k ? 'done' : ''}"></span>`).join('')}</div>`;
+  const foot = (F.k ? `<button class="btn sec" data-act="kprev" style="flex:0 0 56px;width:56px;padding:0" aria-label="Poin sebelum">${I('chev', 20, 2.4, 'style="transform:scaleX(-1)"')}</button>` : '')
+    + `<button class="btn" data-act="knext">${last ? 'Faham, mula kuiz' : 'Faham'}${I('chev', 18, 2.4)}</button>`;
+  return mp(mpTop(m, 1, (F.k + 1) / kps.length), body, mpFoot(foot));
+}
+async function startQuiz() {
+  hush(); F.step = 'quiz'; F.q = null; F.qerr = ''; F.qi = 0; F.sel = null; F.fb = {}; F.picked = {}; F.start = new Date().toISOString(); F.cid = uid();
+  render(); window.scrollTo(0, 0);
+  try { const r = await apiPost({ action: 'startQuiz', staffId: ME.staffId, moduleId: F.m.id }); if (!F || F.step !== 'quiz') return; F.q = r; F.passMark = r.passMark; }
+  catch (e) { if (F) F.qerr = msgOf(e); }
+  if (F && V.name === 'mod') render();
+}
+function vQuiz() {
+  const m = F.m;
+  if (F.qerr) return mp(mpTop(m, 2, 0), `<div class="center"><span class="ico b-err">${I('alert', 28, 2)}</span><h2>Kuiz tidak dapat dimulakan</h2><p class="muted">${esc(F.qerr)}</p></div>`, mpFoot(`<button class="btn" data-act="restartquiz">Cuba lagi</button>`));
+  if (!F.q) return mp(mpTop(m, 2, 0), `<div class="center"><span class="spin dk lg"></span><p class="muted">Menyediakan soalan…</p></div>`);
+  const qs = F.q.questions, q = qs[F.qi], fb = F.fb[q.id], sel = F.sel, n = qs.length;
+  const full = q.textBM + ' ' + q.options.map(o => o.key + '. ' + o.text).join('. ');
+  let body = `<div class="hrow"><span class="eyebrow">Soalan ${F.qi + 1} daripada ${n}</span>${speakBtn('q-' + q.id, full)}</div>
+    ${q.image ? `<img src="${esc(q.image)}" alt="" style="width:100%;border-radius:14px">` : ''}
+    <h2 class="qq">${esc(q.textBM)}</h2><div class="opts" role="radiogroup">${q.options.map(o => {
+      const picked = F.picked[q.id];
+      const cls = fb ? (o.key === fb.correctKey ? 'ok' : (o.key === picked ? 'no' : 'dim')) : (o.key === sel ? 'sel' : '');
+      const tg = fb && o.key === fb.correctKey ? `<span class="tg">${I('tick', 18, 2.8)}</span>` : (fb && o.key === picked ? `<span class="tg">${I('x', 18, 2.8)}</span>` : '');
+      return `<button class="opt ${cls}" role="radio" aria-checked="${fb ? o.key === picked : o.key === sel}" data-act="pick" data-v="${esc(o.key)}" ${fb ? 'aria-disabled="true"' : ''}><span class="k">${q.type === 'TF' && /^(betul|benar)/i.test(o.text) ? I('tick', 14, 3) : q.type === 'TF' && /^salah/i.test(o.text) ? I('x', 14, 3) : esc(o.key)}</span><span class="ot">${esc(o.text)}</span>${tg}</button>`;
+    }).join('')}</div>`;
+  const last = F.qi === n - 1;
+  let foot;
+  if (!fb) foot = mpFoot(`<button class="btn" data-act="qcheck" ${sel == null || F.checking ? 'disabled' : ''}>${btnBusy(F.checking ? 'Menyemak…' : 'Semak jawapan', F.checking)}</button>`);
+  else {
+    const right = fb.correct, ct = (q.options.find(o => o.key === fb.correctKey) || {}).text;
+    foot = `<footer class="mp-foot fbk ${right ? 'good' : 'bad'}"><div class="fb" role="status"><div class="fh"><span class="fi">${I(right ? 'tick' : 'x', 18, 3)}</span>${right ? 'Betul!' : 'Belum tepat'}</div>
+      ${right ? '' : `<p class="corr">Jawapan betul: <b>${esc(ct)}</b></p>`}${fb.explanation ? `<p>${esc(fb.explanation)}</p>` : ''}
+      <button class="btn" data-act="qnext">${last ? 'Lihat keputusan' : 'Soalan seterusnya'}</button></div></footer>`;
+  }
+  return mp(mpTop(m, 2, (F.qi + (fb ? 1 : 0)) / n), body, foot, fb ? 'pb-fb' : '');
+}
+async function qcheck() {
+  const q = F.q.questions[F.qi]; if (F.sel == null || F.fb[q.id] || F.checking) return;
+  hush(); F.checking = true; render();
+  try {
+    const r = await apiPost({ action: 'checkAnswer', sessionId: F.q.sessionId, questionId: q.id, answer: F.sel });
+    F.fb[q.id] = r; F.picked[q.id] = r.answer || F.sel; F.sel = null;
+  } catch (e) { toast(msgOf(e)); if (e.code === 'SESSION_EXPIRED') { F.qerr = msgOf(e); } }
+  F.checking = false; if (V.name === 'mod') render();
+}
+async function finish() {
+  F.step = 'sending'; F.sendErr = ''; F.res = null; render(); window.scrollTo(0, 0);
+  const body = { action: 'finishQuiz', sessionId: F.q.sessionId, clientAttemptId: F.cid, staffId: ME.staffId, moduleId: F.m.id, startTime: F.start, endTime: new Date().toISOString(), deviceInfo: device() };
+  F.body = body;
+  try { const r = await apiPost(body); F.res = r; F.step = 'result'; F.certUrl = null; F.certBlob = null; markWatched(); }
+  catch (e) { F.sendErr = msgOf(e); F.netFail = e.code === 'NETWORK'; }
+  if (!F || V.name !== 'mod') return;
+  render(); window.scrollTo(0, 0);
+  if (F.res) { refresh(true); if (F.res.result === 'Pass') makeCert(F.m, { name: F.res.name, staffId: F.res.staffId, section: F.res.section, score: F.res.score, date: F.res.date }).then(r => { if (F && F.res) { F.certUrl = r.url; F.certBlob = r.blob; render(); } }); }
+}
+function vSending() {
+  const m = F.m;
+  if (!F.sendErr) return mp(mpTop(m, 3), `<div class="center"><span class="spin dk lg"></span><p class="muted">Menghantar jawapan anda…</p></div>`);
+  return mp(mpTop(m, 3), `<div class="center"><span class="ico b-gold">${I('alert', 28, 2)}</span><h2>Keputusan belum dihantar</h2><p class="muted">${esc(F.sendErr)}</p>
+      ${F.netFail ? '<p class="small muted">Anda boleh simpan dahulu. Keputusan akan dihantar secara automatik apabila ada sambungan.</p>' : ''}</div>`,
+    mpFoot(`${F.netFail ? '<button class="btn sec" data-act="queuelater">Simpan, hantar nanti</button>' : ''}<button class="btn" data-act="resend">Cuba hantar semula</button>`));
+}
+function vResult() {
+  const m = F.m, r = F.res, pass = r.result === 'Pass', qs = F.q.questions, nx = nextMod();
+  const review = (r.review || []).map(x => ({ x, q: qs.find(q => q.id === x.id) })).filter(o => o.q);
+  const wrong = review.filter(o => !o.x.correct);
+  const mins = Math.max(1, Math.round((new Date(F.body.endTime) - new Date(F.body.startTime)) / 60000));
+  let body = `<div class="result">${ring(r.score, 128, 10, pass ? 'var(--ok)' : 'var(--err)', r.score + '%')}
+      <div class="res ${pass ? 'pass' : 'fail'}"><div><span class="badge b-mute">${esc(codeOf(m) || m.id)}</span></div><h1>${pass ? 'Lulus' : 'Belum lulus'}</h1>
+        <p>${r.correct} daripada ${r.total} betul · ${r.score}%</p>
+        <p class="small">${pass ? 'Tahniah! Keputusan anda telah direkodkan.' : `Perlu ${r.passMark}% untuk lulus. Ulang kaji poin penting dan cuba lagi.`}</p></div>
+      <div class="ans">${review.map((o, i) => `<span class="${o.x.correct ? 'b-ok' : 'b-err'}" aria-label="Soalan ${i + 1} ${o.x.correct ? 'betul' : 'salah'}">${I(o.x.correct ? 'tick' : 'x', 14, 3)}</span>`).join('')}</div>
+      <div class="statrow"><div><b>${r.correct}/${r.total}</b><span>Betul</span></div><div><b>${r.passMark}%</b><span>Markah lulus</span></div><div><b>Ke-${r.attemptNo}</b><span>Cubaan</span></div></div></div>`;
+  if (wrong.length) body += secH('Semak semula', `<span class="tiny">${wrong.length} soalan</span>`) + `<div class="card plain rev">${wrong.map(o => {
+      const a = (o.q.options.find(p => p.key === o.x.answer) || {}).text || '–', c = (o.q.options.find(p => p.key === o.x.correctKey) || {}).text;
+      return `<div class="rv"><div class="q">${esc(o.q.textBM)}</div><div class="a no">${I('x', 16, 2.6)}<span>Jawapan anda: ${esc(a)}</span></div><div class="a ok">${I('tick', 16, 2.6)}<span>Jawapan betul: ${esc(c)}</span></div>${o.x.explanation ? `<div class="a tip">${I('bulb', 16, 2.2)}<span>${esc(o.x.explanation)}</span></div>` : ''}</div>`; }).join('')}</div>`;
+  if (pass) body += secH('Sijil anda') + certCard(m, { score: r.score, date: r.date });
+  if (pass && nx && nx.id !== m.id) body += secH('Seterusnya') + `<div class="list">${modRow(nx)}</div>`;
+  const foot = pass ? mpFoot(`<button class="btn" data-act="nav" data-v="home">Kembali ke Utama</button>`)
+    : mpFoot(`${(m.keyPointsBM || []).length ? '<button class="btn sec" data-act="rekeys">Ulang poin</button>' : ''}<button class="btn" data-act="restartquiz">Cuba lagi</button>`);
+  return mp(mpTop(m, 3), body, foot);
+}
+function certCard(m, a) {
+  const ready = F && F.certUrl, file = 'Sijil_' + ME.staffId + '_' + m.id + '.png';
+  return `<div class="card cert"><div class="ch"><span class="medal">${I('medal', 20, 1.8)}</span><div class="t"><b>Sijil tamat latihan</b><span class="tiny">${esc(m.titleBM)} · ${fmtDate(a.date)}</span></div></div>
+    ${ready ? `<img class="prev" src="${F.certUrl}" alt="Sijil ${esc(m.titleBM)}">` : `<div class="wait"><span class="spin dk"></span><span>Menyediakan sijil…</span></div>`}
+    <div class="in">${DL ? `<button class="btn" data-act="savecert" ${F && F.certBlob ? '' : 'disabled'}>${I('download', 18, 2.2)}Simpan sijil ke telefon</button>`
+      : ready ? `<a class="btn" href="${F.certUrl}" download="${esc(file)}">${I('download', 18, 2.2)}Simpan sijil ke telefon</a><span class="tiny" style="text-align:center">Atau tekan lama pada sijil untuk menyimpan gambar.</span>`
+      : '<span class="tiny">Sijil sedang disediakan.</span>'}</div></div>`;
+}
+
+/* ---------- certificate image ---------- */
+function wrapText(x, text, cx, y, maxW, lh) {
+  const words = String(text).split(' '), lines = []; let line = '';
+  words.forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+  lines.push(line); lines.forEach((l, i) => x.fillText(l, cx, y + i * lh)); return lines.length;
+}
+async function makeCert(m, a) {
+  try { await document.fonts.ready; } catch (e) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), F1 = "'Inter', sans-serif";
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#1D3D2E'; x.fillRect(0, 0, W, 18);
+  x.strokeStyle = '#1D3D2E'; x.lineWidth = 3; x.strokeRect(44, 62, W - 88, H - 106);
+  x.strokeStyle = '#C9A646'; x.lineWidth = 1.5; x.strokeRect(58, 76, W - 116, H - 134);
+  try { const img = new Image(); img.src = LOGO; await img.decode(); const lw = 320; x.drawImage(img, (W - lw) / 2, 132, lw, lw * img.height / img.width); } catch (e) {}
+  x.textAlign = 'center';
+  x.fillStyle = '#76591A'; x.font = `600 28px ${F1}`; try { x.letterSpacing = '6px'; } catch (e) {} x.fillText('SIJIL TAMAT LATIHAN', W / 2, 330); try { x.letterSpacing = '0px'; } catch (e) {}
+  x.fillStyle = '#C9A646'; x.fillRect(W / 2 - 40, 360, 80, 3);
+  x.fillStyle = '#56625A'; x.font = `400 32px ${F1}`; x.fillText('Dengan ini disahkan bahawa', W / 2, 450);
+  x.fillStyle = '#16201A'; x.font = `600 64px ${F1}`; const nl = wrapText(x, a.name || ME.name, W / 2, 546, W - 220, 76);
+  let y = 546 + (nl - 1) * 76 + 60;
+  x.fillStyle = '#56625A'; x.font = `500 28px ${F1}`; x.fillText((a.staffId || ME.staffId) + '  ·  ' + (a.section || ME.section), W / 2, y); y += 90;
+  x.font = `400 31px ${F1}`; x.fillText('telah berjaya melengkapkan latihan keselamatan', W / 2, y); y += 78;
+  if (codeOf(m)) { x.fillStyle = '#76591A'; x.font = `600 26px ${F1}`; x.fillText(codeOf(m).toUpperCase() + '  ·  SAFE WORK INDICATION', W / 2, y); y += 66; }
+  x.fillStyle = '#1D3D2E'; x.font = `600 54px ${F1}`; const tl = wrapText(x, m.titleBM, W / 2, y, W - 220, 66); y += (tl - 1) * 66 + 90;
+  const bw = 560, bx = (W - bw) / 2; x.fillStyle = '#E6EFE9'; x.beginPath(); x.roundRect ? x.roundRect(bx, y - 58, bw, 86, 43) : x.rect(bx, y - 58, bw, 86); x.fill();
+  x.fillStyle = '#1D3D2E'; x.font = `600 34px ${F1}`; x.fillText('Markah ' + a.score + '%   ·   ' + fmtDate(a.date), W / 2, y);
+  const sy = Math.max(y + 64, H - 350), s = 6;
+  x.save(); x.translate(W / 2 - 12 * s, sy); x.scale(s, s);
+  x.beginPath(); x.moveTo(12, 2); x.lineTo(20, 5.2); x.lineTo(20, 11.8); x.bezierCurveTo(20, 16.8, 16.6, 20.4, 12, 22); x.bezierCurveTo(7.4, 20.4, 4, 16.8, 4, 11.8); x.lineTo(4, 5.2); x.closePath();
+  x.fillStyle = '#1D3D2E'; x.fill(); x.lineWidth = .5; x.strokeStyle = '#C9A646'; x.stroke();
+  x.beginPath(); x.moveTo(8.5, 12); x.lineTo(11, 14.5); x.lineTo(15.5, 9.5); x.lineWidth = 1.7; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#FFFFFF'; x.stroke();
+  x.restore();
+  x.fillStyle = '#88928C'; x.font = `500 24px ${F1}`; x.fillText('Rujukan: ' + m.id + '-' + (a.staffId || ME.staffId), W / 2, sy + 22 * s + 44);
+  x.fillStyle = '#56625A'; x.font = `500 26px ${F1}`; x.fillText('Safety E-Learning  ·  Faber-Castell Malaysia', W / 2, H - 108);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  return { blob, url: blob ? URL.createObjectURL(blob) : null };
+}
+async function saveFile(name, data, mime) {
+  if (DL) {
+    try { await DL.save({ filename: name, data }); toast('Fail disimpan'); return; }
+    catch (e) { if (e && e.code === 'declined') return; }
+  }
+  const blob = data instanceof Blob ? data : new Blob([data], { type: mime || 'application/octet-stream' });
+  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+
+/* ---------- sheets ---------- */
+function sheetHtml() {
+  if (!SH) return '';
+  let inner = '', close = true;
+  if (SH.kind === 'cert') { const m = MODS.modules.find(z => z.id === SH.id), p = pm(SH.id); inner = `<h3>Sijil saya</h3>` + (m && p ? certCard(m, { score: p.bestScore, date: p.lastPass }) : '<p class="muted">Sijil tidak dijumpai.</p>'); }
+  if (SH.kind === 'settings') inner = `<h3>Akaun</h3><div class="acc"><span class="av">${esc(initials(ME.name))}</span><div><b>${esc(ME.name)}</b><span class="tiny">${esc(ME.staffId)} · ${esc(ME.section)}</span></div></div>
+    <div class="list"><button class="mrow" data-act="refresh"><span class="thumb lk">${I('refresh', 20, 2)}</span><span class="mt"><b>Muat semula data</b><span class="ms">Dapatkan status terkini dari pelayan</span></span>${chev()}</button>
+      <button class="mrow" data-act="askout"><span class="thumb lk">${I('out', 20, 2)}</span><span class="mt"><b>Log keluar</b><span class="ms">Guna nombor pekerja lain di telefon ini</span></span>${chev()}</button></div>
+    <p class="tiny">Keputusan anda disimpan dalam sistem latihan syarikat.</p>`;
+  if (SH.kind === 'out') { close = false; inner = `<h3>Log keluar?</h3><p class="muted">Anda perlu masukkan nombor pekerja semula untuk masuk.</p>
+    <div class="row2"><button class="btn sec" data-act="shclose">Batal</button><button class="btn" data-act="doout">Log keluar</button></div>`; }
+  if (SH.kind === 'who') inner = whoSheet();
+  return `<div class="sheet" data-act="shbg"><div class="panel" role="dialog" aria-modal="true"><span class="grab"></span>${inner}${close ? '<button class="btn sec" data-act="shclose">Tutup</button>' : ''}</div></div>`;
+}
+
+/* ================= manager ================= */
+function vDashPin() {
+  const n = Math.max(4, D.pin.length);
+  return `<div class="login"><section class="hero"><button class="iconbtn back" data-act="mgrback" aria-label="Kembali">${I('chev', 24, 2.2, 'style="transform:scaleX(-1)"')}</button>
+      <div class="w1">Pengurus sahaja</div><h1>Papan pemuka pengurus</h1><p>Prestasi latihan dan aktiviti pekerja. Pekerja tidak boleh melihat halaman ini.</p></section>
+    <div class="pane"><div class="pane-in"><div class="ph2"><h2>Masukkan PIN</h2><p class="muted">PIN seksyen atau PIN semua (dari tab Sections).</p></div>
+      <div class="pins" aria-live="polite">${Array.from({ length: n }, (_, i) => `<span class="${i < D.pin.length ? 'f' : ''}"></span>`).join('')}</div>
+      ${D.err ? `<div class="err">${I('alert', 18, 2.2)}<span>${esc(D.err)}</span></div>` : ''}
+      ${keypad('dkey')}
+      <button class="btn" data-act="dpin" ${D.pin && !D.busy ? '' : 'disabled'}>${D.busy ? btnBusy('Menyemak…', true) : I('lock', 18, 2.2) + 'Masuk'}</button></div></div></div>`;
+}
+async function loadDash() {
+  D.busy = true; D.err = ''; render();
+  try {
+    const d = await apiGet('getDashboard', { pin: D.pin });
+    D.data = d; D.ok = true; sess('pin', D.pin);
+    apiGet('getActivity', { pin: D.pin }).then(a => { D.act = a; D.actErr = ''; }).catch(e => { D.actErr = msgOf(e); }).then(() => { if (V.name === 'act' || V.name === 'dash') render(); });
+  } catch (e) {
+    D.err = msgOf(e); if (e.code === 'Wrong PIN') { D.pin = ''; D.ok = false; sess('pin', null); }
+  }
+  D.busy = false;
+  if (D.ok && V.name !== 'dash' && V.name !== 'act') go('dash'); else render();
+}
+function bar(pct, color) { return `<div class="pbar"><i style="width:${Math.max(0, Math.min(100, pct))}%;${color ? 'background:' + color : ''}"></i></div>`; }
+const mgrBand = (t, sub) => band(`<div class="greet"><div><div class="hi">Papan pemuka pengurus</div><h1>${t}</h1><p>${sub}</p>${D.data ? `<span class="scope">${I('users', 14, 2)}Skop: ${esc(D.data.scope === 'ALL' ? 'Semua seksyen' : D.data.scope)}</span>` : ''}</div>
+    <button class="avbtn" data-act="dreload" aria-label="Muat semula">${D.busy ? '<span class="spin"></span>' : I('refresh', 18, 2)}</button></div>`);
+function wsum(d) {
+  const by = {};
+  (d.status || []).forEach(s => { const w = by[s.staffId] = by[s.staffId] || { staffId: s.staffId, name: s.name, section: s.section, list: [] }; w.list.push(s); });
+  return Object.values(by).map(w => Object.assign(w, { done: w.list.filter(s => isDone(s.status)).length, total: w.list.length, all: w.list.every(s => isDone(s.status)) }));
+}
+function vDash() {
+  const d = D.data; if (!d) return mgrBand('Ringkasan latihan', 'Memuatkan…') + `<main class="wrap"><div class="card"><span class="skel" style="height:120px;display:block"></span></div></main>`;
+  const W = wsum(d), N = W.length, mods = d.modules || [], mod = D.mod === 'all' ? null : mods.find(m => m.id === D.mod);
+  const st = (w, m) => (w.list.find(s => s.moduleId === m.id) || {}).status;
+  let tiles;
+  if (!mod) {
+    const all = W.filter(w => w.all).length, ov = d.status.filter(s => s.status === 'Overdue').length, ns = W.filter(w => !w.list.some(s => s.status !== 'Not started')).length;
+    const items = d.items || [], tried = items.filter(i => i.tries > 0);
+    tiles = [[N, 'Pekerja'], [N ? Math.round(all / N * 100) + '%' : '–', 'Patuh (semua modul)'], [N - all, 'Perlu tindakan'],
+      [ns, 'Belum mula langsung'], [ov, 'Lewat ulang'], [tried.length ? Math.round(tried.filter(i => i.firstTry).length / tried.length * 100) + '%' : '–', 'Lulus cubaan pertama']];
+  } else {
+    const ss = W.map(w => st(w, mod)), done = ss.filter(isDone).length, fail = ss.filter(x => x === 'Not passed').length;
+    const its = (d.items || []).filter(i => i.moduleId === mod.id && i.tries > 0);
+    tiles = [[done + '/' + ss.filter(Boolean).length, 'Lulus'], [ss.filter(Boolean).length ? Math.round(done / ss.filter(Boolean).length * 100) + '%' : '–', 'Kadar lulus'], [fail, 'Gagal, belum lulus'],
+      [ss.filter(x => x === 'Not started').length, 'Belum cuba'], [its.length ? Math.round(its.reduce((s, i) => s + (i.bestScore || 0), 0) / its.length) + '%' : '–', 'Purata markah terbaik'], [ss.filter(x => x === 'Overdue').length, 'Lewat ulang']];
+  }
+  let h = mgrBand('Ringkasan latihan', 'Dikemas kini ' + fmtDate(d.generated) + ' ' + new Date(d.generated).toTimeString().slice(0, 5)) + `<main class="wrap">
+    <div class="card dhead full"><label class="sel"><span>Tunjuk untuk</span><select data-input="dmod"><option value="all">Semua modul (${mods.length})</option>${mods.map(m => `<option value="${esc(m.id)}" ${D.mod === m.id ? 'selected' : ''}>${esc(m.titleBM)}</option>`).join('')}</select></label></div>
+    <div class="tiles t3 full">${tiles.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
+  h += `<div class="card plain"><div class="ch-h"><h2>Kadar lulus ikut modul</h2></div>
+    ${mods.map(m => { const ss = W.map(w => st(w, m)).filter(Boolean), dn = ss.filter(isDone).length, pct = ss.length ? Math.round(dn / ss.length * 100) : 0;
+      return `<button class="brow ${mod && mod.id === m.id ? 'on' : ''}" data-act="dpick" data-v="${esc(m.id)}"><span class="bl">${esc(m.titleBM)} <span class="tiny">· ${dn}/${ss.length}</span></span>${bar(pct, pct >= 80 ? 'var(--ok)' : pct >= 50 ? 'var(--gold)' : 'var(--err)')}<span class="bv">${pct}%</span></button>`; }).join('') || '<span class="muted">Tiada modul dibuka.</span>'}
+    <div class="legend"><span><i style="background:var(--ok)"></i>80% ke atas</span><span><i style="background:var(--gold)"></i>50–79%</span><span><i style="background:var(--err)"></i>Bawah 50%</span></div></div>`;
+  const secs = [...new Set(W.map(w => w.section))].sort();
+  h += `<div class="card plain"><div class="ch-h"><h2>Ikut seksyen</h2>${mod ? `<span class="tiny">${esc(mod.titleBM)}</span>` : ''}</div>
+    ${secs.map(sn => { const ws = W.filter(w => w.section === sn);
+      const pct = mod ? Math.round(ws.filter(w => isDone(st(w, mod))).length / Math.max(1, ws.filter(w => st(w, mod)).length) * 100) : Math.round(ws.reduce((s, w) => s + w.done, 0) / Math.max(1, ws.reduce((s, w) => s + w.total, 0)) * 100);
+      return `<button class="brow ${D.sec === sn ? 'on' : ''}" data-act="dsec" data-v="${esc(sn)}"><span class="bl">${esc(sn)} <span class="tiny">· ${ws.length} orang</span></span>${bar(pct)}<span class="bv">${pct}%</span></button>`; }).join('')}</div>`;
+  const qsList = [];
+  Object.keys(d.questionStats || {}).forEach(mid => { if (mod && mid !== mod.id) return; (d.questionStats[mid] || []).forEach(q => { if (q.asked >= 3) qsList.push(Object.assign({ mid }, q)); }); });
+  qsList.sort((a, b) => b.pct - a.pct);
+  h += `<div class="card plain full"><div class="ch-h"><h2>Soalan paling ramai salah</h2><span class="tiny">cubaan pertama</span></div><div>
+    ${qsList.slice(0, 5).map(x => `<div class="mq"><span class="pc ${x.pct >= 30 ? 'b-err' : 'b-gold'}">${x.pct}%</span>
+      <span class="mt"><b>${esc(x.textBM)}</b><span class="tiny">${esc(x.mid)} · ${x.wrong}/${x.asked} salah</span>${x.explanation ? `<span class="small muted">Tekankan semasa taklimat: ${esc(x.explanation)}</span>` : ''}</span></div>`).join('') || '<span class="muted small">Belum cukup data (perlu sekurang-kurangnya 3 cubaan setiap soalan).</span>'}</div></div>`;
+  let ws = W.filter(w => {
+    if (D.sec !== 'all' && w.section !== D.sec) return false;
+    if (D.q && !(w.name + ' ' + w.staffId).toLowerCase().includes(D.q.toLowerCase())) return false;
+    const fin = mod ? isDone(st(w, mod)) : w.all;
+    if (mod && !st(w, mod)) return false;
+    return D.filter === 'all' || (D.filter === 'need' ? !fin : fin);
+  }).sort((a, b) => a.done - b.done || String(a.name).localeCompare(String(b.name)));
+  h += `<div class="card plain full" style="display:flex;flex-direction:column;gap:12px">
+    <div class="ch-h" style="margin:0"><h2>Pekerja <span class="tiny">· ${ws.length}</span></h2><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="chipbtn" data-act="dcsv">${I('download', 16, 2.2)}CSV</button><button class="chipbtn" data-act="dpdf">${D.pdf ? '<span class="spin dk" style="width:14px;height:14px"></span>' : I('file', 16, 2.2)}Laporan PDF</button></span></div>
+    <label class="srch">${I('search', 18, 2.2)}<input data-input="dq" type="search" placeholder="Cari nama atau nombor pekerja" value="${esc(D.q)}" aria-label="Cari pekerja"></label>
+    <div class="seg">${[['all', 'Semua'], ['need', 'Perlu tindakan'], ['done', 'Selesai']].map(([k, l]) => `<button class="${D.filter === k ? 'on' : ''}" data-act="dfilter" data-v="${k}">${l}</button>`).join('')}</div>
+    <label class="sel"><span>Seksyen</span><select data-input="dsec2"><option value="all">Semua seksyen</option>${secs.map(sn => `<option ${D.sec === sn ? 'selected' : ''}>${esc(sn)}</option>`).join('')}</select></label>
+    <div class="wl">${ws.slice(0, D.show).map(w => { const s = mod ? st(w, mod) : null, chip = mod ? STATUS[s] || STATUS['Not started'] : w.all ? ['Selesai', 'b-ok'] : [(w.total - w.done) + ' belum', 'b-gold'];
+      return `<button class="wrow" data-act="dwho" data-v="${esc(w.staffId)}"><span class="av sm">${esc(initials(w.name))}</span>
+        <span class="wt"><b>${esc(w.name)}</b><span class="tiny">${esc(w.staffId)} · ${esc(w.section)} · ${w.done}/${w.total} modul</span>${bar(w.total ? w.done / w.total * 100 : 0)}</span>
+        <span class="badge ${chip[1]}">${esc(chip[0])}</span></button>`; }).join('')}</div>
+    ${ws.length > D.show ? `<button class="btn sec sm" data-act="dmore">Tunjuk ${Math.min(30, ws.length - D.show)} lagi</button>` : ''}
+    ${ws.length ? '' : '<span class="muted">Tiada pekerja sepadan.</span>'}</div></main>`;
+  return h;
+}
+const DAYN = ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'];
+const daysAgo = t => { if (!t) return null; const t0 = new Date(); t0.setHours(0, 0, 0, 0); return t >= t0.getTime() ? 0 : Math.ceil((t0.getTime() - t) / 864e5); };
+function ago(t) {
+  if (!t) return 'Tidak pernah';
+  const d = new Date(t), mins = Math.round((Date.now() - d) / 6e4), t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const hm = d.getHours() % 12 === 0 ? 12 : d.getHours() % 12, clock = hm + ':' + String(d.getMinutes()).padStart(2, '0') + (d.getHours() < 12 ? ' pg' : ' ptg');
+  if (mins < 2) return 'Baru sahaja'; if (mins < 60) return mins + ' min lalu'; if (d >= t0) return 'Hari ini ' + clock;
+  const days = Math.ceil((t0 - d) / 864e5); return days === 1 ? 'Semalam ' + clock : days + ' hari lalu';
+}
+function vAct() {
+  let h = mgrBand('Aktiviti pekerja', 'Siapa membuka aplikasi dan bila') + '<main class="wrap">';
+  if (D.actErr) return h + `<div class="card plain full"><div class="note gold">${I('alert', 18, 2.2)}<span>${esc(D.actErr)} Selepas Code.gs v3.3 dipasang, setiap log masuk pekerja akan direkodkan dalam tab Logins.</span></div></div></main>`;
+  const a = D.act; if (!a) return h + `<div class="card"><span class="skel" style="height:120px;display:block"></span></div></main>`;
+  const P = a.workers || [], da = w => daysAgo(w.lastSeen);
+  const today = P.filter(w => da(w) === 0).length, week = P.filter(w => w.lastSeen && da(w) < 7).length, idle = P.filter(w => w.lastSeen && da(w) >= 7).length, never = P.filter(w => !w.lastSeen).length;
+  const per = [6, 5, 4, 3, 2, 1, 0].map(dd => ({ d: dd, n: P.filter(w => (w.days || []).includes(dd)).length })), max = Math.max(1, ...per.map(x => x.n));
+  h += `<div class="tiles t3 full">${[[today, 'Aktif hari ini'], [week, 'Aktif 7 hari lepas'], [idle, 'Tidak aktif 7+ hari'], [never, 'Belum pernah masuk'], [P.length, 'Jumlah pekerja'], [(a.events || []).filter(e => e.k === 'pass' && daysAgo(e.t) === 0).length, 'Modul lulus hari ini']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="card plain"><div class="ch-h"><h2>Pekerja aktif</h2><span class="tiny">7 hari lepas</span></div>
+      <div class="cols">${per.map(x => { const dd = new Date(Date.now() - x.d * 864e5); return `<div><b>${x.n}</b><span class="cb"><i class="${x.d === 0 ? 'today' : ''}" style="height:${Math.max(4, Math.round(x.n / max * 100))}%"></i></span><span class="dl ${x.d === 0 ? 'on' : ''}">${DAYN[dd.getDay()]}</span></div>`; }).join('')}</div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>Hari ini</span><span>Seorang pekerja dikira sekali sehari</span></div>
+      ${a.hasLogins ? '' : '<div class="note" style="margin-top:12px">Belum ada rekod log masuk. Rekod bermula selepas Code.gs v3.3 dipasang.</div>'}</div>`;
+  const evx = e => e.k === 'login' ? ['membuka aplikasi', 'door', 'b-mute'] : e.k === 'pass' ? ['lulus ' + e.title + ' · ' + e.score + '%', 'tick', 'b-ok'] : ['belum lulus ' + e.title + ' · ' + e.score + '%', 'x', 'b-err'];
+  h += `<div class="card plain"><div class="ch-h"><h2>Aktiviti terkini</h2></div><div class="feed">${(a.events || []).slice(0, 15).map(e => { const [txt, ic, cls] = evx(e);
+      return `<button class="frow" data-act="dwho" data-v="${esc(e.staffId)}"><span class="fic ${cls}">${I(ic, 16, 2.6)}</span><span class="ft"><b>${esc(e.name)}</b> ${esc(txt)}<span class="fs">${esc(e.section)} · ${esc(ago(e.t))}</span></span></button>`; }).join('') || '<span class="muted small">Tiada aktiviti dalam 60 hari lepas.</span>'}</div></div>`;
+  const groups = [['today', 'Hari ini', w => da(w) === 0], ['week', '1-6 hari', w => w.lastSeen && da(w) > 0 && da(w) < 7], ['idle', '7+ hari', w => w.lastSeen && da(w) >= 7], ['never', 'Tiada', w => !w.lastSeen]];
+  const g = groups.find(x => x[0] === D.af), secs = [...new Set(P.map(w => w.section))].sort();
+  const ws = P.filter(w => g[2](w) && (D.asec === 'all' || w.section === D.asec)).sort((x, y) => (y.lastSeen || 0) - (x.lastSeen || 0));
+  h += `<div class="card plain full" style="display:flex;flex-direction:column;gap:12px"><div class="ch-h" style="margin:0"><h2>Terakhir aktif</h2></div>
+    <div class="seg2">${groups.map(([k, l, f]) => `<button class="${D.af === k ? 'on' : ''}" data-act="afilter" data-v="${k}"><b>${P.filter(f).length}</b><span>${l}</span></button>`).join('')}</div>
+    <label class="sel"><span>Seksyen</span><select data-input="asec"><option value="all">Semua seksyen</option>${secs.map(sn => `<option ${D.asec === sn ? 'selected' : ''}>${esc(sn)}</option>`).join('')}</select></label>
+    <div class="wl">${ws.map(w => `<button class="wrow" data-act="dwho" data-v="${esc(w.staffId)}"><span class="av sm">${esc(initials(w.name))}</span>
+      <span class="wt"><b>${esc(w.name)}</b><span class="tiny">${esc(w.staffId)} · ${esc(w.section)}</span></span>
+      <span class="badge ${!w.lastSeen ? 'b-err' : da(w) >= 7 ? 'b-gold' : 'b-ok'}">${esc(ago(w.lastSeen))}</span></button>`).join('') || '<span class="muted">Tiada pekerja dalam kumpulan ini.</span>'}</div>
+    ${(D.af === 'idle' || D.af === 'never') && ws.length ? '<span class="tiny">Tekan nama untuk menghantar peringatan WhatsApp.</span>' : ''}</div></main>`;
+  return h;
+}
+function whoSheet() {
+  const d = D.data || {}, w = wsum(d).find(x => x.staffId === D.who) || ((D.act && D.act.workers || []).find(x => x.staffId === D.who) && Object.assign({ list: [], done: 0, total: 0 }, D.act.workers.find(x => x.staffId === D.who)));
+  if (!w) return '<p class="muted">Pekerja tidak dijumpai.</p>';
+  const seen = D.act && (D.act.workers || []).find(x => x.staffId === w.staffId), mods = d.modules || [];
+  const pend = w.list.filter(s => !isDone(s.status)).map(s => (mods.find(m => m.id === s.moduleId) || {}).titleBM || s.moduleId);
+  const weak = [];
+  (d.items || []).filter(i => i.staffId === w.staffId).forEach(i => (i.weak || []).forEach(x => weak.push(x)));
+  const msg = `Salam ${w.name}. Sila siapkan latihan keselamatan berikut: ${pend.join(', ')}. Buka aplikasi: ${CONFIG.APP_URL}`;
+  return `<div class="acc"><span class="av" style="width:56px;height:56px;font-size:19px">${esc(initials(w.name))}</span><div><b>${esc(w.name)}</b><span class="tiny">${esc(w.staffId)} · ${esc(w.section)}</span>
+      ${seen ? `<span class="small" style="display:block;margin-top:2px">Terakhir aktif: ${esc(ago(seen.lastSeen))}</span>` : ''}</div></div>
+    <div class="tiles"><div><b>${w.done}/${w.total}</b><span>Modul lulus</span></div><div><b>${pend.length}</b><span>Belum selesai</span></div></div>
+    <div>${w.list.map(s => { const m = mods.find(x => x.id === s.moduleId) || {}, it = (d.items || []).find(i => i.staffId === w.staffId && i.moduleId === s.moduleId) || {};
+      return `<div class="mline"><span class="dot" style="background:${isDone(s.status) ? 'var(--ok)' : s.status === 'Not started' ? 'var(--surface-2)' : 'var(--err)'}">${isDone(s.status) ? I('tick', 12, 3.4) : s.status === 'Not started' ? '' : I('x', 12, 3.4)}</span>
+        <span style="flex:1">${esc(m.titleBM || s.moduleId)}</span>${stBadge(s.status)}<span class="tiny">${it.tries ? it.bestScore + '% · ' + it.tries + 'x' : ''}</span></div>`; }).join('')}</div>
+    ${weak.length ? `<div class="note gold" style="flex-direction:column;gap:6px"><b>Perlu diterangkan semula · ${weak.length}</b>${weak.slice(0, 4).map(x => `<span>${esc(x.explanation || x.textBM)}</span>`).join('')}</div>` : ''}
+    <div class="row2"><button class="btn sec sm" data-act="dwpdf" data-v="${esc(w.staffId)}">${I('file', 16, 2.2)}Rekod PDF</button>
+    ${pend.length ? `<a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I('phone', 16, 2.2)}WhatsApp</a>` : ''}</div>`;
+}
+async function getPdf(action, params, label) {
+  try { const r = await apiGet(action, Object.assign({ pin: D.pin }, params)); const bin = atob(r.base64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); await saveFile(r.fileName, new Blob([u8], { type: 'application/pdf' }), 'application/pdf'); }
+  catch (e) { toast(label + ': ' + msgOf(e)); }
+}
+function dashCsv() {
+  const d = D.data; if (!d) return;
+  const mods = d.modules || [], W = wsum(d);
+  const rows = [['StaffID', 'Nama', 'Seksyen', 'Modul lulus', 'Jumlah modul', ...mods.map(m => m.id)]];
+  W.forEach(w => rows.push([w.staffId, w.name, w.section, w.done, w.total, ...mods.map(m => { const s = w.list.find(x => x.moduleId === m.id); return s ? (STATUS[s.status] || [s.status])[0] : ''; })]));
+  const csv = '﻿' + rows.map(r => r.map(v => { const t = String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }).join(',')).join('\r\n');
+  saveFile('Safety_E-Learning_' + fmtDate(new Date()).replace(/\//g, '-') + '.csv', csv, 'text/csv');
+}
+
+/* ================= render ================= */
+function navHtml(active, mgr) {
+  const items = mgr ? [['dash', 'chart', 'Ringkasan'], ['act', 'pulse', 'Aktiviti'], ['mgrout', 'out', 'Keluar']] : [['home', 'home', 'Utama'], ['learn', 'book', 'Modul'], ['perf', 'user', 'Prestasi']];
+  return `<nav class="nav"><div class="in">${items.map(([k, ic, l]) => `<button class="${k === active ? 'on' : ''}" data-act="nav" data-v="${k}" ${k === active ? 'aria-current="page"' : ''}><span class="pl">${I(ic, 22, k === active ? 2.2 : 1.9)}</span>${l}</button>`).join('')}</div></nav>`;
+}
+let lastKey = '';
+function render() {
+  let body = '', nav = '';
+  const mgr = V.name === 'act' || V.name === 'dash';
+  if (mgr && !D.ok) body = vDashPin();
+  else if (mgr) { body = V.name === 'act' ? vAct() : vDash(); nav = navHtml(V.name, true); }
+  else if (V.name === 'login' || !ME) body = vLogin();
+  else if (V.name === 'mod' && F) body = { watch: vWatch, keys: vKeys, quiz: vQuiz, sending: vSending, result: vResult }[F.step]();
+  else { body = V.name === 'learn' ? vLearn() : V.name === 'perf' ? vPerf() : vHome(); nav = navHtml(['learn', 'perf'].includes(V.name) ? V.name : 'home'); }
+  const key = [V.name, L.step, mgr && D.ok, F ? F.step + '.' + (F.qi || 0) : ''].join('|');
+  const anim = key !== lastKey; lastKey = key;
+  const y = window.scrollY;
+  app.innerHTML = `<div class="shell${mgr && D.ok ? ' wide' : ''}${anim ? ' enter' : ''}">${body}</div>${nav}${sheetHtml()}`;
+  if (!anim) window.scrollTo(0, y);
+  refreshSpeak();
+  if (V.name === 'mod' && F && F.step === 'watch') bindVideo();
+}
+function go(name) { stopVideo(); hush(); V = { name }; render(); window.scrollTo(0, 0); if (name === 'perf') loadRecords(); }
+
+/* ================= actions ================= */
+const ACT = {
+  key: v => { L.err = ''; if (v === '⌫') L.id = L.id.slice(0, -1); else if (v === 'C') L.id = ''; else if (L.id.length < 20) L.id += v; render(); },
+  kbd: () => { L.text = !L.text; L.err = ''; render(); const i = $('#sid'); if (i) { i.focus(); const n = i.value.length; try { i.setSelectionRange(n, n); } catch (x) {} } },
+  check: async () => {
+    if (!L.id || L.busy) return; L.busy = true; L.err = ''; render();
+    try { const r = await apiPost({ action: 'login', staffId: L.id, device: device() }); L.who = r; L.step = 'confirm'; sess('visit', '1'); }
+    catch (e) { L.err = msgOf(e); }
+    L.busy = false; render();
+  },
+  notme: () => { L = { id: '', step: 'enter', busy: false, err: '', who: null }; render(); },
+  yes: () => {
+    const w = L.who; ME = { staffId: w.staffId, name: w.name, section: w.section, position: w.position || '' }; store('user', ME);
+    PERF = store('perf.' + ME.staffId); RECS = null; L = { id: '', step: 'enter', busy: false, err: '', who: null }; go('home'); refresh();
+  },
+  nav: v => { F = null; SH = null; if (v === 'mgrout') { ACT.dlock(); return; } go(v); },
+  refresh: () => { SH = null; refresh(); },
+  open: v => openMod(v),
+  close: () => { const b = V.back || 'home'; F = null; go(b); },
+  say: (v, el) => say(el.dataset.text, el.dataset.sayId),
+  vplay: () => { const v = $('#vid'); if (!v) return; hush(); if (v.ended) v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => toast('Tekan sekali lagi untuk main video')); },
+  vpause: () => { const v = $('#vid'); if (v) v.pause(); },
+  vfull: () => { const v = $('#vid'); if (!v) return; try { if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen()); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (e) { toast('Skrin penuh tidak dibenarkan di sini'); } },
+  opened: () => { markWatched(); setTimeout(render, 300); },
+  tokeys: () => { if (!F.watched && vid(F.m)) return; if (!vid(F.m)) markWatched(); hush(); const v = $('#vid'); if (v) v.pause(); if ((F.m.keyPointsBM || []).length) { F.step = 'keys'; F.k = 0; render(); window.scrollTo(0, 0); } else startQuiz(); },
+  knext: () => { hush(); if (F.k < F.m.keyPointsBM.length - 1) { F.k++; render(); } else startQuiz(); },
+  kprev: () => { hush(); if (F.k) { F.k--; render(); } },
+  pick: v => { const q = F.q && F.q.questions[F.qi]; if (!q || F.fb[q.id] || F.checking) return; F.sel = v; render(); },
+  qcheck: () => qcheck(),
+  qnext: () => { hush(); F.sel = null; if (F.qi < F.q.questions.length - 1) { F.qi++; render(); window.scrollTo(0, 0); } else finish(); },
+  restartquiz: () => startQuiz(),
+  rekeys: () => { F.step = 'keys'; F.k = 0; render(); window.scrollTo(0, 0); },
+  resend: () => finish(),
+  queuelater: () => { const q = store('queue') || []; q.push(F.body); store('queue', q); toast('Disimpan. Akan dihantar apabila ada sambungan.'); F = null; go('home'); },
+  savecert: () => { if (F && F.certBlob) saveFile('Sijil_' + ME.staffId + '_' + F.m.id + '.png', F.certBlob, 'image/png'); },
+  cert: async v => {
+    const m = MODS.modules.find(x => x.id === v), p = pm(v); if (!m || !p) return;
+    F = { m, step: 'none', certUrl: null, certBlob: null }; SH = { kind: 'cert', id: v }; render();
+    const r = await makeCert(m, { score: p.bestScore, date: p.lastPass }); if (SH && SH.id === v) { F.certUrl = r.url; F.certBlob = r.blob; render(); }
+  },
+  settings: () => { SH = { kind: 'settings' }; render(); },
+  askout: () => { SH = { kind: 'out' }; render(); },
+  doout: () => signOut(),
+  shclose: () => { SH = null; if (F && F.step === 'none') F = null; render(); },
+  shbg: (v, el, e) => { if (e.target === el) ACT.shclose(); },
+  mgr: () => { D.err = ''; if (!D.ok) D.pin = ''; go('dash'); if (D.ok && !D.data) loadDash(); },
+  mgrback: () => { D.pin = ''; D.err = ''; go(ME ? 'home' : 'login'); },
+  dkey: v => { D.err = ''; if (v === '⌫') D.pin = D.pin.slice(0, -1); else if (v === 'C') D.pin = ''; else if (D.pin.length < 8) D.pin += v; render(); },
+  dpin: () => { if (D.pin && !D.busy) loadDash(); },
+  dreload: () => { if (!D.busy) loadDash(); },
+  dlock: () => { D = Object.assign(D, { ok: false, pin: '', data: null, act: null, actErr: '' }); sess('pin', null); SH = null; go(ME ? 'home' : 'login'); toast('Anda telah keluar dari papan pemuka pengurus'); },
+  dpick: v => { D.mod = D.mod === v ? 'all' : v; render(); },
+  dsec: v => { D.sec = D.sec === v ? 'all' : v; render(); },
+  dfilter: v => { D.filter = v; D.show = 30; render(); },
+  dmore: () => { D.show += 30; render(); },
+  dwho: v => { D.who = v; SH = { kind: 'who' }; render(); },
+  afilter: v => { D.af = v; render(); },
+  dcsv: () => dashCsv(),
+  dpdf: async () => { if (D.pdf) return; D.pdf = true; render(); await getPdf('getReport', {}, 'Laporan PDF'); D.pdf = false; render(); },
+  dwpdf: v => { toast('Menyediakan rekod PDF…'); getPdf('getWorkerReport', { staffId: v }, 'Rekod PDF'); }
+};
+function onInput(e) {
+  const el = e.target.closest && e.target.closest('[data-input]'); if (!el) return;
+  const k = el.dataset.input;
+  if (el.tagName === 'SELECT' && e.type !== 'change') return;
+  if (k === 'sid' && e.type === 'input') {
+    const v = el.value.toUpperCase().replace(/\s+/g, '').slice(0, 20);
+    if (v !== el.value) el.value = v;
+    L.id = v; L.err = '';
+    el.classList.toggle('has', !!v);
+    const b = document.querySelector('[data-act=check]'); if (b && !L.busy) b.disabled = !v;
+    const er = document.querySelector('.pane-in .err'); if (er) er.remove();
+    return;
+  }
+  if (k === 'dmod') { D.mod = el.value; render(); }
+  if (k === 'dsec2') { D.sec = el.value; D.show = 30; render(); }
+  if (k === 'asec') { D.asec = el.value; render(); }
+  if (k === 'dq' && e.type === 'input') { D.q = el.value; D.show = 30; render(); const n = document.querySelector('[data-input=dq]'); if (n) { n.focus(); const l = n.value.length; try { n.setSelectionRange(l, l); } catch (x) {} } }
+}
+document.addEventListener('input', onInput);
+document.addEventListener('change', e => { const el = e.target.closest && e.target.closest('[data-input]'); if (el && el.tagName === 'SELECT') onInput(e); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const f = ACT[el.dataset.act]; if (!f) return;
+  if (el.tagName === 'A' && el.dataset.act !== 'opened') e.preventDefault();
+  f(el.dataset.v, el, e);
+});
+document.addEventListener('keydown', e => {
+  if (e.target && e.target.id === 'sid') { if (e.key === 'Enter') { e.preventDefault(); ACT.check(); } return; }
+  if (V.name === 'login' && L.step === 'enter' && !ME) { if (/^[0-9]$/.test(e.key)) ACT.key(e.key); else if (e.key === 'Backspace') ACT.key('⌫'); else if (e.key === 'Enter') ACT.check(); }
+  if ((V.name === 'dash' || V.name === 'act') && !D.ok && !SH) { if (/^[0-9]$/.test(e.key)) ACT.dkey(e.key); else if (e.key === 'Backspace') ACT.dkey('⌫'); else if (e.key === 'Enter') ACT.dpin(); }
+  if (e.key === 'Escape' && SH) ACT.shclose();
+});
+window.addEventListener('online', () => { flushQueue(); });
+if (window.speechSynthesis) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } catch (e) {} }
+
+/* ================= start ================= */
+render();
+if (ME) {
+  refresh(true);
+  if (!sess('visit')) { sess('visit', '1'); apiPost({ action: 'visit', staffId: ME.staffId, device: device() }).catch(() => {}); }
+} else flushQueue();
+if (D.ok && D.pin) loadDash(); // manager came back in the same browser session
+}
+
+</script>
+</body>
+</html>
